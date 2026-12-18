@@ -32,11 +32,7 @@ export const BranchesView: React.FC<BranchesViewProps> = ({
     <div className="w-full px-4 sm:px-6 py-4 space-y-5 animate-in fade-in duration-200">
       
       {/* 1. EXECUTIVE BRANCHES HEADER (Production Grade) */}
-      <div className={`rounded-2xl p-4 sm:p-5 border shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden text-white transition-all ${
-        currentUser?.role === 'super_admin' || currentUser?.role === 'admin'
-          ? 'bg-slate-900 border-slate-800'
-          : 'bg-[#004d34] border-[#005a3e]'
-      }`}>
+      <div className="rounded-2xl p-4 sm:p-5 border shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden text-white transition-all bg-gradient-to-r from-[#004d34] via-[#005a3e] to-[#006948] border-[#005a3e]">
         <div className="flex items-start sm:items-center gap-3.5 relative z-10">
           <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/15 border border-white/25 text-white flex items-center justify-center shadow-md backdrop-blur-md shrink-0">
             <span className="material-symbols-outlined text-[24px]">storefront</span>
@@ -44,28 +40,28 @@ export const BranchesView: React.FC<BranchesViewProps> = ({
 
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-lg sm:text-xl font-extrabold tracking-tight text-white font-sans">
+              <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-white font-sans">
                 {currentUser?.role === 'super_admin' || currentUser?.role === 'admin'
                   ? (language === 'sw' ? 'Matawi Yote ya Mfumo Mzima (Ma-Dealer Wote)' : 'All System Branches (Multi-Dealer Network)')
                   : currentUser?.role === 'dealer' || currentUser?.role === 'owner'
                     ? (language === 'sw' ? `Matawi ya Biashara (${currentUser?.dealerName || 'Dealer'})` : `Dealership Branches (${currentUser?.dealerName || 'Dealer'})`)
                     : (language === 'sw' ? `Tawi Lako (${currentUser?.branchName || 'Tawi'})` : `Your Branch (${currentUser?.branchName || 'Branch'})`)}
               </h2>
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20 text-white border border-white/25 backdrop-blur-md">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-normal px-2.5 py-0.5 rounded-full bg-white/20 text-white border border-white/25 backdrop-blur-md">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
                 {branches.length} {language === 'sw' ? 'Matawi Yaliyopo' : 'Active Branches'}
               </span>
             </div>
 
             <div className="flex items-center gap-2 flex-wrap text-xs">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/20 text-emerald-100 font-medium text-[11px] sm:text-xs border border-white/15 backdrop-blur-sm">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/15 text-emerald-100 font-medium text-[11px] sm:text-xs border border-white/20 backdrop-blur-sm">
                 <span className="material-symbols-outlined text-[14px] text-emerald-200">two_wheeler</span>
                 <span>
                   {language === 'sw' ? `Jumla ya Vitengo: ${units.length}` : `Total Units: ${units.length}`}
                 </span>
               </span>
 
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/20 text-emerald-100 font-mono font-bold text-[11px] sm:text-xs border border-white/15 backdrop-blur-sm">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/15 text-emerald-100 font-mono font-bold text-[11px] sm:text-xs border border-white/20 backdrop-blur-sm">
                 <span className="material-symbols-outlined text-[14px] text-emerald-300">payments</span>
                 <span>
                   {language === 'sw' ? 'Mauzo Yote:' : 'Total Sales:'} TZS {(sales.reduce((acc, s) => acc + s.amount, 0) / 1000000).toFixed(1)}M
@@ -128,7 +124,7 @@ export const BranchesView: React.FC<BranchesViewProps> = ({
 
                 {currentUser?.role === 'super_admin' && (branch.dealerName || branch.dealerCode) && (
                   <div className="mb-1.5">
-                    <span className="inline-block text-[10px] font-bold font-mono px-2 py-0.5 rounded bg-slate-900 text-amber-300 border border-slate-700 truncate max-w-full">
+                    <span className="inline-block text-[10px] font-bold font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800 truncate max-w-full">
                       {branch.dealerName || branch.dealerCode}
                     </span>
                   </div>

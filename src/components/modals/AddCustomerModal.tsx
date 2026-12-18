@@ -21,7 +21,6 @@ export const AddCustomerModal: React.FC<AddCustomerModalProps> = ({
   const isSw = language === 'sw';
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [nidaNumber, setNidaNumber] = useState('');
   const [location, setLocation] = useState('');
   const [branchId, setBranchId] = useState(branches[0]?.id || 'br-1');
   const [errorMsg, setErrorMsg] = useState('');
@@ -39,7 +38,7 @@ export const AddCustomerModal: React.FC<AddCustomerModalProps> = ({
       id: `c-${Date.now()}`,
       name: name.trim(),
       phone: phone.trim(),
-      nidaNumber: nidaNumber.trim() || (isSw ? 'Hana NIDA' : 'No NIDA'),
+      nidaNumber: '',
       location: location.trim() || 'Dar Es Salaam / Zanzibar',
       branchId,
       totalPurchases: 0,
@@ -109,19 +108,6 @@ export const AddCustomerModal: React.FC<AddCustomerModalProps> = ({
               placeholder="0713 000 000"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-mono focus:outline-hidden focus:ring-2 focus:ring-[#006948]"
-            />
-          </div>
-
-          <div>
-            <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider block mb-1">
-              {isSw ? 'Kitambulisho cha NIDA:' : 'NIDA / ID Number:'}
-            </label>
-            <input
-              type="text"
-              placeholder="19900214-xxxxx-xxxxx-xx"
-              value={nidaNumber}
-              onChange={(e) => setNidaNumber(e.target.value)}
               className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-mono focus:outline-hidden focus:ring-2 focus:ring-[#006948]"
             />
           </div>

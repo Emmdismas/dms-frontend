@@ -43,8 +43,8 @@ export const PageHeaderBanner: React.FC<PageHeaderBannerProps> = ({
   // Background and borders based on theme
   const getBannerContainerStyles = () => {
     if (isAdminTheme) {
-      // Super Admin / Admin Executive Theme: Midnight Slate
-      return 'bg-slate-900 border-slate-800 text-white shadow-xs';
+      // Super Admin / Admin Executive Theme: Rich Brand Emerald Gradient
+      return 'bg-gradient-to-r from-[#004d34] via-[#005a3e] to-[#006948] border-[#005a3e] text-white shadow-xs';
     }
 
     if (isDealerTheme) {
@@ -52,32 +52,22 @@ export const PageHeaderBanner: React.FC<PageHeaderBannerProps> = ({
       return 'bg-[#004d34] border-[#005a3e] text-white shadow-xs';
     }
 
-    // Default neutral slate fallback
-    return 'bg-slate-900 border-slate-800 text-white shadow-xs';
+    // Default neutral fallback: Emerald Green
+    return 'bg-[#004d34] border-[#005a3e] text-white shadow-xs';
   };
 
   // Icon container badge styling
   const getIconStyles = () => {
-    if (isAdminTheme) {
-      return 'bg-slate-800 text-amber-400 border border-slate-700 shadow-2xs';
-    }
-    // Dealer: Clean white container with emerald icon
     return 'bg-white text-[#006948] shadow-xs border border-white/20';
   };
 
   // Subtitle text color
   const getSubtitleStyles = () => {
-    if (isAdminTheme) {
-      return 'text-slate-300 font-normal';
-    }
-    return 'text-emerald-100/85 font-normal';
+    return 'text-emerald-100/90 font-normal';
   };
 
   // Status Badge styling on top of the background
   const getBadgeColors = () => {
-    if (isAdminTheme) {
-      return 'bg-slate-800 text-amber-300 border-slate-700';
-    }
     return 'bg-white/15 text-white border-white/20';
   };
 

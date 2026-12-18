@@ -457,104 +457,164 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
 
       {/* 2. Responsive Quick Filter KPI Cards (2 cards per row on mobile per Protocol) */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3.5">
+        {/* Card 1: All Units */}
         <div
           onClick={() => setSelectedStatus('ALL')}
-          className={`bg-white dark:bg-slate-900 rounded-xl sm:rounded-2xl p-3 sm:p-4 border transition-all cursor-pointer shadow-xs hover:shadow-md ${
+          className={`relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border transition-all duration-200 cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-0.5 group flex flex-col justify-between ${
             selectedStatus === 'ALL'
-              ? 'border-2 border-emerald-600 ring-2 ring-emerald-500/20'
+              ? 'border-2 border-emerald-600 ring-2 ring-emerald-500/20 shadow-md'
               : 'border-slate-200/90 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
           }`}
         >
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 truncate">
-              {t.allUnits}
-            </span>
-            <span className="material-symbols-outlined text-slate-400 text-base">widgets</span>
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-slate-500 to-slate-700 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {t.allUnits}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center border border-slate-200 dark:border-slate-700 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">widgets</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-sans">
+                {units.length}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{t.units}</span>
+            </div>
           </div>
-          <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white font-sans block">
-            {units.length}
-          </span>
-          <span className="text-[10px] sm:text-[11px] text-slate-400 mt-0.5 block">{t.units}</span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+            <span className="truncate">{language === 'sw' ? 'Mkusanyiko wote' : 'Catalog fleet'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-bold text-[10px] border border-slate-200 dark:border-slate-700">TOTAL</span>
+          </div>
         </div>
 
+        {/* Card 2: In Stock */}
         <div
           onClick={() => setSelectedStatus('IN STOCK')}
-          className={`bg-white dark:bg-slate-900 rounded-xl sm:rounded-2xl p-3 sm:p-4 border transition-all cursor-pointer shadow-xs hover:shadow-md ${
+          className={`relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border transition-all duration-200 cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-0.5 group flex flex-col justify-between ${
             selectedStatus === 'IN STOCK'
-              ? 'border-2 border-emerald-600 ring-2 ring-emerald-500/20'
+              ? 'border-2 border-emerald-600 ring-2 ring-emerald-500/20 shadow-md'
               : 'border-slate-200/90 dark:border-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700'
           }`}
         >
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 truncate">
-              {t.inStock}
-            </span>
-            <span className="material-symbols-outlined text-emerald-500 text-base">check_circle</span>
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {t.inStock}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-200/60 dark:border-emerald-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">check_circle</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 font-sans">
+                {inStockCount}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{t.units}</span>
+            </div>
           </div>
-          <span className="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400 font-sans block">
-            {inStockCount}
-          </span>
-          <span className="text-[10px] sm:text-[11px] text-emerald-500 mt-0.5 block">{t.units}</span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-emerald-600 dark:text-emerald-400">
+            <span className="truncate">{language === 'sw' ? 'Tayari kuuzwa' : 'Available'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] border border-emerald-200/50 dark:border-emerald-900">READY</span>
+          </div>
         </div>
 
+        {/* Card 3: Sold */}
         <div
           onClick={() => setSelectedStatus('SOLD')}
-          className={`bg-white dark:bg-slate-900 rounded-xl sm:rounded-2xl p-3 sm:p-4 border transition-all cursor-pointer shadow-xs hover:shadow-md ${
+          className={`relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border transition-all duration-200 cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-0.5 group flex flex-col justify-between ${
             selectedStatus === 'SOLD'
-              ? 'border-2 border-blue-600 ring-2 ring-blue-500/20'
+              ? 'border-2 border-blue-600 ring-2 ring-blue-500/20 shadow-md'
               : 'border-slate-200/90 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700'
           }`}
         >
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 truncate">
-              {t.sold}
-            </span>
-            <span className="material-symbols-outlined text-blue-500 text-base">point_of_sale</span>
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {t.sold}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-200/60 dark:border-blue-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">point_of_sale</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400 font-sans">
+                {soldCount}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{t.units}</span>
+            </div>
           </div>
-          <span className="text-xl sm:text-2xl font-black text-blue-600 dark:text-blue-400 font-sans block">
-            {soldCount}
-          </span>
-          <span className="text-[10px] sm:text-[11px] text-blue-400 mt-0.5 block">{t.units}</span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-blue-500 dark:text-blue-400">
+            <span className="truncate">{language === 'sw' ? 'Wateja wamelipa' : 'Delivered'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 font-bold text-[10px] border border-blue-200/50 dark:border-blue-900">PAID</span>
+          </div>
         </div>
 
+        {/* Card 4: Reserved */}
         <div
           onClick={() => setSelectedStatus('RESERVED')}
-          className={`bg-white dark:bg-slate-900 rounded-xl sm:rounded-2xl p-3 sm:p-4 border transition-all cursor-pointer shadow-xs hover:shadow-md ${
+          className={`relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border transition-all duration-200 cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-0.5 group flex flex-col justify-between ${
             selectedStatus === 'RESERVED'
-              ? 'border-2 border-amber-600 ring-2 ring-amber-500/20'
+              ? 'border-2 border-amber-600 ring-2 ring-amber-500/20 shadow-md'
               : 'border-slate-200/90 dark:border-slate-800 hover:border-amber-300 dark:hover:border-amber-700'
           }`}
         >
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 truncate">
-              {t.reserved}
-            </span>
-            <span className="material-symbols-outlined text-amber-500 text-base">bookmark_manager</span>
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 to-yellow-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {t.reserved}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center border border-amber-200/60 dark:border-amber-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">bookmark_manager</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400 font-sans">
+                {reservedCount}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{t.units}</span>
+            </div>
           </div>
-          <span className="text-xl sm:text-2xl font-black text-amber-600 dark:text-amber-400 font-sans block">
-            {reservedCount}
-          </span>
-          <span className="text-[10px] sm:text-[11px] text-amber-500 mt-0.5 block">{t.units}</span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-amber-600 dark:text-amber-400">
+            <span className="truncate">{language === 'sw' ? 'Malipo ya awali' : 'Deposit held'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 font-bold text-[10px] border border-amber-200/50 dark:border-amber-900">HOLD</span>
+          </div>
         </div>
 
+        {/* Card 5: Transferred */}
         <div
           onClick={() => setSelectedStatus('TRANSFERRED')}
-          className={`bg-white dark:bg-slate-900 rounded-xl sm:rounded-2xl p-3 sm:p-4 border transition-all cursor-pointer shadow-xs hover:shadow-md col-span-2 sm:col-span-1 ${
+          className={`relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border transition-all duration-200 cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-0.5 col-span-2 sm:col-span-1 group flex flex-col justify-between ${
             selectedStatus === 'TRANSFERRED'
-              ? 'border-2 border-purple-600 ring-2 ring-purple-500/20'
+              ? 'border-2 border-purple-600 ring-2 ring-purple-500/20 shadow-md'
               : 'border-slate-200/90 dark:border-slate-800 hover:border-purple-300 dark:hover:border-purple-700'
           }`}
         >
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 truncate">
-              {t.transferred}
-            </span>
-            <span className="material-symbols-outlined text-purple-500 text-base">sync_alt</span>
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-indigo-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {t.transferred}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center border border-purple-200/60 dark:border-purple-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">sync_alt</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-purple-600 dark:text-purple-400 font-sans">
+                {transferredCount}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{t.units}</span>
+            </div>
           </div>
-          <span className="text-xl sm:text-2xl font-black text-purple-600 dark:text-purple-400 font-sans block">
-            {transferredCount}
-          </span>
-          <span className="text-[10px] sm:text-[11px] text-purple-400 mt-0.5 block">{t.units}</span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-purple-500 dark:text-purple-400">
+            <span className="truncate">{language === 'sw' ? 'Kati ya matawi' : 'Relocated'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 font-bold text-[10px] border border-purple-200/50 dark:border-purple-900">TRANS</span>
+          </div>
         </div>
       </div>
 

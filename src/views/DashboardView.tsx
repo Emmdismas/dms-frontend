@@ -19,6 +19,7 @@ import {
   QuickChassisChip,
   SelectBox,
 } from '../components/common';
+import { SalesChartsSection } from '../components/dashboard/SalesChartsSection';
 
 type TimeRange = 'today' | 'this_week' | 'this_month' | 'all_time';
 
@@ -428,93 +429,26 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   return (
     <div className="w-full space-y-4 animate-in fade-in duration-200">
       
-      {/* 0. SUPER ADMIN MULTI-DEALER FILTER BAR */}
-      {isSuperAdmin && (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4 transition-colors">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 flex items-center justify-center border border-slate-200 dark:border-slate-700 shrink-0 shadow-2xs">
-              <span className="material-symbols-outlined text-2xl">admin_panel_settings</span>
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-black text-slate-900 dark:text-white">
-                  {language === 'sw' ? 'Dashibodi ya Super Admin (Global Portal)' : 'Super Admin Global Portal'}
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-                  {selectedDealerCode === 'ALL' ? 'GLOBAL NETWORK' : activeDealerObj?.code}
-                </span>
-              </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-medium">
-                {language === 'sw'
-                  ? 'Chuja na tazama takwimu za mtandao mzima, au chagua Dealer na Tawi maalum.'
-                  : 'Filter metrics across the entire dealer network, or isolate a specific dealer and branch.'}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2.5 flex-wrap">
-            {/* Dealer Selector */}
-            <SelectBox
-              icon="hub"
-              value={selectedDealerCode}
-              onChange={(e) => handleDealerChange(e.target.value)}
-              className="max-w-[220px]"
-              wrapperClassName="w-auto"
-              size="sm"
-            >
-              <option value="ALL">
-                {language === 'sw' ? 'Ma-Dealer Wote (Mtandao Mzima)' : 'All Dealers (Global Network)'}
-              </option>
-              {dealers.map((d) => (
-                <option key={d.id} value={d.code}>
-                  {d.name} ({d.code})
-                </option>
-              ))}
-            </SelectBox>
-
-            {/* Branch Selector (Cascades dynamically based on Dealer) */}
-            <SelectBox
-              icon="storefront"
-              value={selectedBranchId}
-              onChange={(e) => setSelectedBranchId(e.target.value)}
-              className="max-w-[220px]"
-              wrapperClassName="w-auto"
-              size="sm"
-            >
-              <option value="ALL">
-                {selectedDealerCode === 'ALL'
-                  ? (language === 'sw' ? 'Matawi Yote Mtandaoni' : 'All Network Branches')
-                  : (language === 'sw' ? 'Matawi Yote ya Dealer Huyu' : 'All Branches of this Dealer')}
-              </option>
-              {availableBranchesForFilter.map((b) => (
-                <option key={b.id} value={b.id}>
-                  {b.name} ({b.code})
-                </option>
-              ))}
-            </SelectBox>
-          </div>
-        </div>
-      )}
-
-      {/* 1. TOP HERO BANNER */}
-      <div className={`rounded-2xl p-4 sm:p-6 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-5 border transition-all text-white ${
-        isSuperAdmin 
-          ? 'bg-slate-900 border-slate-800' 
-          : 'bg-[#004d34] border-[#005a3e]'
-      }`}>
+      {/* 1. TOP HERO BANNER (Hidden for Super Admin) */}
+      {!isSuperAdmin && (
+      <div className="rounded-2xl p-4 sm:p-6 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-5 border transition-all text-white bg-gradient-to-r from-[#004d34] via-[#005a3e] to-[#006948] border-[#005a3e]">
         <div className="space-y-1 relative z-10">
-          <div className="flex items-center gap-2">
-            <span className={`inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-2xs border ${
-              isSuperAdmin
-                ? 'bg-slate-800 text-amber-300 border-slate-700'
-                : 'bg-white/10 text-emerald-100 border-white/20'
-            }`}>
-              <span className={`w-2 h-2 rounded-full ${isSuperAdmin ? 'bg-amber-400' : 'bg-emerald-400'}`} />
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-normal px-2.5 py-0.5 rounded-full shadow-2xs border bg-white/10 text-emerald-100 border-white/20">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               {isSuperAdmin ? (language === 'sw' ? 'Mfumo Mkuu wa Multi-Dealer' : 'Multi-Dealer Core Engine') : (language === 'sw' ? 'ERP Moja kwa Moja' : 'Live Realtime ERP')}
             </span>
             {selectedDealerCode !== 'ALL' && (
-              <span className="text-xs font-bold text-amber-300 font-mono">
-                • {activeDealerObj?.name}
+              <span className="text-xs font-bold text-amber-300 font-mono flex items-center gap-1 bg-black/20 px-2 py-0.5 rounded-md">
+                <span>• {activeDealerObj?.name}</span>
+                <button
+                  type="button"
+                  onClick={() => { setSelectedDealerCode('ALL'); setSelectedBranchId('ALL'); }}
+                  className="hover:text-white cursor-pointer ml-1"
+                  title={language === 'sw' ? 'Rudi Mtandao Mzima' : 'Reset to Global Network'}
+                >
+                  <span className="material-symbols-outlined text-[14px]">close</span>
+                </button>
               </span>
             )}
             {selectedBranchId !== 'ALL' && (
@@ -523,7 +457,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               </span>
             )}
           </div>
-          <h2 className="text-lg sm:text-2xl font-semibold sm:font-bold tracking-tight text-white font-sans">
+          <h2 className="text-lg sm:text-2xl font-semibold tracking-tight text-white font-sans">
             {isSuperAdmin 
               ? (selectedDealerCode === 'ALL' 
                   ? (language === 'sw' ? 'Mtandao wa Ma-Dealer Wote Nchini' : 'Nationwide Multi-Dealer Network Overview')
@@ -532,9 +466,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               ? (currentUser?.dealerName ? `${currentUser.dealerName} — ${language === 'sw' ? 'Muhtasari wa Biashara' : 'Business Dashboard'}` : t.dashTitle)
               : currentUser?.branchName}
           </h2>
-          <p className={`text-xs sm:text-sm max-w-2xl leading-relaxed font-normal ${
-            isSuperAdmin ? 'text-slate-300' : 'text-emerald-100/90'
-          }`}>
+          <p className="text-xs sm:text-sm max-w-2xl leading-relaxed font-normal text-emerald-100/90">
             {language === 'sw' 
               ? `Pikipiki ${inStockUnits.length} ziko stoo (2W: ${units2WInStock} | 3W: ${units3WInStock}). Mauzo ya ${getTimeRangeLabel(timeRange, 'sw')} ni TZS ${(periodRevenue / 1000000).toFixed(1)}M (${periodUnitsSold} vitengo — 2W: ${periodUnits2WSold}, 3W: ${periodUnits3WSold}).`
               : `${inStockUnits.length} motorcycles in stock (2W: ${units2WInStock} | 3W: ${units3WInStock}). ${getTimeRangeLabel(timeRange, 'en')} revenue: TZS ${(periodRevenue / 1000000).toFixed(1)}M across ${periodUnitsSold} units (2W: ${periodUnits2WSold}, 3W: ${periodUnits3WSold}).`}
@@ -542,13 +474,33 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
 
         {/* Action Buttons */}
-        <div className="grid grid-cols-2 gap-2.5 sm:flex sm:w-auto w-full items-center relative z-10 shrink-0">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 w-full sm:w-auto relative z-10 shrink-0">
           {isSuperAdmin ? (
             <>
+              {dealers && dealers.length > 0 && (
+                <div className="w-full sm:w-auto flex items-center gap-1.5 bg-white/10 hover:bg-white/15 px-3 py-2 rounded-xl border border-white/20 backdrop-blur-sm transition-colors">
+                  <span className="material-symbols-outlined text-sm text-emerald-300">hub</span>
+                  <select
+                    value={selectedDealerCode}
+                    onChange={(e) => handleDealerChange(e.target.value)}
+                    className="bg-transparent text-xs font-bold text-white outline-none cursor-pointer max-w-[190px] truncate"
+                  >
+                    <option value="ALL" className="bg-white text-slate-900">
+                      {language === 'sw' ? 'Ma-Dealer Wote' : 'All Dealers'}
+                    </option>
+                    {dealers.map((d) => (
+                      <option key={d.id} value={d.code} className="bg-white text-slate-900">
+                        {d.name} ({d.code})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
               <button
                 type="button"
                 onClick={() => onSelectTab('dealers')}
-                className="w-full sm:w-auto px-4 py-2.5 bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs transition-all cursor-pointer whitespace-nowrap min-h-[42px]"
+                className="w-full sm:w-auto px-4 py-2.5 bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-md transition-all cursor-pointer whitespace-nowrap min-h-[42px]"
               >
                 <span className="material-symbols-outlined text-[18px]">admin_panel_settings</span>
                 <span>{language === 'sw' ? 'Dhibiti Ma-Dealer' : 'Manage Dealers'}</span>
@@ -557,7 +509,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <button
                 type="button"
                 onClick={() => onSelectTab('sales')}
-                className="w-full sm:w-auto px-4 py-2.5 bg-slate-800 hover:bg-slate-700 active:scale-95 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 border border-slate-700 transition-all cursor-pointer whitespace-nowrap min-h-[42px]"
+                className="w-full sm:w-auto px-4 py-2.5 bg-white/15 hover:bg-white/25 active:scale-95 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 border border-white/25 backdrop-blur-sm transition-all cursor-pointer whitespace-nowrap min-h-[42px]"
               >
                 <span className="material-symbols-outlined text-[18px]">point_of_sale</span>
                 <span>{language === 'sw' ? 'Mauzo Global' : 'Global Sales'}</span>
@@ -606,6 +558,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           )}
         </div>
       </div>
+      )}
 
       {/* 2. FAST CHASSIS SEARCH & SALES PERIOD FILTER (Single Sleek Row) */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl p-2.5 sm:p-3 border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3">
@@ -841,17 +794,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         </div>
 
-        {/* Card 5: Net Profit in Period (Executive Hero Card ⭐) */}
+        {/* Card 5: Net Profit in Period */}
         <div 
           onClick={() => onSelectTab('reports')}
-          className="col-span-2 md:col-span-1 relative overflow-hidden bg-gradient-to-br from-[#003d29] via-[#005a3e] to-[#00734f] text-white rounded-2xl p-3.5 sm:p-4 shadow-md shadow-emerald-950/20 border border-emerald-500/40 hover:shadow-lg hover:shadow-emerald-950/30 hover:-translate-y-0.5 cursor-pointer transition-all duration-200 group flex flex-col justify-between"
+          className="col-span-2 md:col-span-1 relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 cursor-pointer transition-all duration-200 group flex flex-col justify-between"
         >
-          <div className="absolute -right-6 -bottom-6 w-24 h-24 bg-emerald-400/15 rounded-full blur-xl pointer-events-none" />
-          <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-2xl pointer-events-none" />
-          
-          <div className="relative z-10">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-600 opacity-80" />
+          <div>
             <div className="flex items-center justify-between gap-1 mb-2.5">
-              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-emerald-100/90 truncate">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
                 {timeRange === 'today'
                   ? (language === 'sw' ? 'Faida Halisi ya Leo' : "Today's Net Profit")
                   : timeRange === 'this_week'
@@ -860,23 +811,23 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   ? (language === 'sw' ? 'Faida ya Mwezi Huu' : 'This Month Net Profit')
                   : (language === 'sw' ? 'Jumla ya Faida Halisi' : 'Total Net Profit')}
               </span>
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/15 text-emerald-200 flex items-center justify-center border border-white/20 shrink-0 group-hover:scale-105 transition-transform shadow-xs">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-200/60 dark:border-emerald-800/50 shrink-0 group-hover:scale-105 transition-transform">
                 <span className="material-symbols-outlined text-[18px] sm:text-[20px]">query_stats</span>
               </div>
             </div>
             <div className="flex items-baseline gap-1">
-              <span className="text-lg sm:text-2xl font-extrabold tracking-tight text-white font-mono drop-shadow-xs">
+              <span className="text-lg sm:text-2xl font-extrabold tracking-tight text-emerald-700 dark:text-emerald-400 font-mono">
                 TZS {(periodNetProfit / 1000000).toFixed(1)}M
               </span>
             </div>
           </div>
-          <div className="relative z-10 mt-3 pt-2.5 border-t border-emerald-400/25 flex items-center justify-between gap-1 text-[11px] text-emerald-100/80">
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-1 text-[11px] text-slate-500 dark:text-slate-400">
             <span className="truncate font-medium text-[10px] sm:text-[11px]">
               {language === 'sw'
                 ? (timeRange === 'today' ? `Mwezi: TZS ${(monthNetProfit / 1000000).toFixed(0)}M` : `Faida Halisi`)
                 : (timeRange === 'today' ? `MTD: TZS ${(monthNetProfit / 1000000).toFixed(0)}M` : `Net Margin`)}
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-100 border border-emerald-300/30 font-bold text-[10px] flex items-center gap-0.5 shrink-0 shadow-xs">
+            <span className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60 font-bold text-[10px] flex items-center gap-0.5 shrink-0 shadow-2xs">
               <span className="material-symbols-outlined text-[11px]">trending_up</span>+{profitMarginPercent}%
             </span>
           </div>
@@ -902,8 +853,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <button
             type="button"
             onClick={() => onSelectTab('branches')}
-            className="flex flex-col items-center justify-center p-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs hover:border-[#006948] active:scale-95 transition-all cursor-pointer group text-center min-h-[82px]"
+            className="relative overflow-hidden flex flex-col items-center justify-center p-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs hover:border-[#006948] active:scale-95 transition-all cursor-pointer group text-center min-h-[82px]"
           >
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-500 opacity-80" />
             <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-[#006948] dark:text-emerald-400 flex items-center justify-center border border-emerald-200/60 dark:border-emerald-800/60 mb-1.5 group-hover:scale-105 transition-transform">
               <span className="material-symbols-outlined text-[22px]">storefront</span>
             </div>
@@ -919,8 +871,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <button
             type="button"
             onClick={() => onSelectTab('inventory')}
-            className="flex flex-col items-center justify-center p-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs hover:border-teal-500 active:scale-95 transition-all cursor-pointer group text-center min-h-[82px]"
+            className="relative overflow-hidden flex flex-col items-center justify-center p-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs hover:border-teal-500 active:scale-95 transition-all cursor-pointer group text-center min-h-[82px]"
           >
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-500 to-emerald-500 opacity-80" />
             <div className="w-10 h-10 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400 flex items-center justify-center border border-teal-200/60 dark:border-teal-800/60 mb-1.5 group-hover:scale-105 transition-transform">
               <span className="material-symbols-outlined text-[22px]">two_wheeler</span>
             </div>
@@ -936,8 +889,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <button
             type="button"
             onClick={() => onSelectTab('sales')}
-            className="flex flex-col items-center justify-center p-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs hover:border-indigo-500 active:scale-95 transition-all cursor-pointer group text-center min-h-[82px]"
+            className="relative overflow-hidden flex flex-col items-center justify-center p-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs hover:border-indigo-500 active:scale-95 transition-all cursor-pointer group text-center min-h-[82px]"
           >
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-600 opacity-80" />
             <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center border border-indigo-200/60 dark:border-indigo-800/60 mb-1.5 group-hover:scale-105 transition-transform">
               <span className="material-symbols-outlined text-[22px]">point_of_sale</span>
             </div>
@@ -953,8 +907,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <button
             type="button"
             onClick={() => onSelectTab('expenses')}
-            className="flex flex-col items-center justify-center p-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs hover:border-rose-500 active:scale-95 transition-all cursor-pointer group text-center min-h-[82px]"
+            className="relative overflow-hidden flex flex-col items-center justify-center p-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs hover:border-rose-500 active:scale-95 transition-all cursor-pointer group text-center min-h-[82px]"
           >
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-rose-500 to-red-600 opacity-80" />
             <div className="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center border border-rose-200/60 dark:border-rose-800/60 mb-1.5 group-hover:scale-105 transition-transform">
               <span className="material-symbols-outlined text-[22px]">receipt_long</span>
             </div>
@@ -970,8 +925,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <button
             type="button"
             onClick={() => onSelectTab('transfers')}
-            className="flex flex-col items-center justify-center p-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs hover:border-amber-500 active:scale-95 transition-all cursor-pointer group text-center min-h-[82px]"
+            className="relative overflow-hidden flex flex-col items-center justify-center p-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs hover:border-amber-500 active:scale-95 transition-all cursor-pointer group text-center min-h-[82px]"
           >
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 to-yellow-600 opacity-80" />
             <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center border border-amber-200/60 dark:border-amber-800/60 mb-1.5 group-hover:scale-105 transition-transform">
               <span className="material-symbols-outlined text-[22px]">swap_horiz</span>
             </div>
@@ -987,8 +943,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <button
             type="button"
             onClick={() => onSelectTab('customers')}
-            className="flex flex-col items-center justify-center p-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs hover:border-purple-500 active:scale-95 transition-all cursor-pointer group text-center min-h-[82px]"
+            className="relative overflow-hidden flex flex-col items-center justify-center p-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs hover:border-purple-500 active:scale-95 transition-all cursor-pointer group text-center min-h-[82px]"
           >
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-indigo-600 opacity-80" />
             <div className="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center border border-purple-200/60 dark:border-purple-800/60 mb-1.5 group-hover:scale-105 transition-transform">
               <span className="material-symbols-outlined text-[22px]">group</span>
             </div>
@@ -1002,192 +959,19 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
       </div>
 
-      {/* 4.8. MULTI-DEALER NETWORK OVERVIEW (Super Admin Only) */}
-      {isSuperAdmin && selectedDealerCode === 'ALL' && dealers && dealers.length > 0 && (
-        <div className="space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-rose-600 dark:text-rose-400 text-[20px]">corporate_fare</span>
-              <h3 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
-                {language === 'sw' ? 'Muhtasari wa Utendaji wa Ma-Dealer Wote' : 'Multi-Dealer Performance Overview'} ({dealers.length})
-              </h3>
-            </div>
-            <button
-              type="button"
-              onClick={() => onSelectTab('dealers')}
-              className="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline flex items-center gap-0.5 cursor-pointer"
-            >
-              <span>{language === 'sw' ? 'Dhibiti Ma-Dealer' : 'Manage Dealers'}</span>
-              <span className="material-symbols-outlined text-sm">chevron_right</span>
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {dealers.map((d) => {
-              const dBranches = branches.filter((b) => b.dealerCode === d.code);
-              const dUnits = units.filter((u) => u.dealerCode === d.code || dBranches.some((b) => b.id === u.branchId));
-              const dInStock = dUnits.filter((u) => u.status === 'IN STOCK');
-              const dInStock2W = dInStock.filter((u) => u.vehicleType === '2W').length;
-              const dInStock3W = dInStock.filter((u) => u.vehicleType === '3W').length;
-              const dSales = relevantSales.filter((s) => s.dealerCode === d.code || dBranches.some((b) => b.id === s.branchId));
-              const dSold = dSales.length;
-              const dSold2W = dSales.filter((s) => s.vehicleType === '2W').length;
-              const dSold3W = dSales.filter((s) => s.vehicleType === '3W').length;
-              const dRevenue = dSales.reduce((acc, s) => acc + (s.amountPaid ?? s.amount), 0);
-
-              return (
-                <div
-                  key={d.id}
-                  className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-slate-900 text-amber-300 border border-slate-700">
-                        {d.code}
-                      </span>
-                      <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
-                        d.status === 'Active'
-                          ? 'bg-emerald-500/10 text-emerald-600 border border-emerald-500/20'
-                          : 'bg-rose-500/10 text-rose-600 border border-rose-500/20'
-                      }`}>
-                        {d.status}
-                      </span>
-                    </div>
-
-                    <h4 className="text-sm font-bold text-slate-900 dark:text-white truncate">
-                      {d.name}
-                    </h4>
-                    <p className="text-[11px] text-slate-500 truncate mt-0.5 flex items-center gap-1">
-                      <span className="material-symbols-outlined text-[13px]">location_on</span>
-                      {d.city}, {d.region || d.country} • {dBranches.length} {language === 'sw' ? 'Matawi' : 'Branches'}
-                    </p>
-
-                    <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-2 text-xs">
-                      <div className="bg-slate-50 dark:bg-slate-800/50 p-2 rounded-xl">
-                        <span className="text-slate-400 block text-[10px] uppercase font-bold">{t.inStock}</span>
-                        <span className="font-extrabold text-slate-900 dark:text-white text-base">
-                          {dInStock.length}
-                        </span>
-                        <div className="text-[10px] text-teal-600 dark:text-teal-400 font-mono mt-0.5">
-                          2W: {dInStock2W} | 3W: {dInStock3W}
-                        </div>
-                      </div>
-                      <div className="bg-slate-50 dark:bg-slate-800/50 p-2 rounded-xl">
-                        <span className="text-slate-400 block text-[10px] uppercase font-bold">{t.sold}</span>
-                        <span className="font-extrabold text-indigo-600 dark:text-indigo-400 text-base">
-                          {dSold}
-                        </span>
-                        <div className="text-[10px] text-indigo-600 dark:text-indigo-400 font-mono mt-0.5">
-                          2W: {dSold2W} | 3W: {dSold3W}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-                      <span className="text-slate-400 text-[10px] uppercase font-medium">
-                        {language === 'sw' ? 'Mauzo:' : 'Sales:'}
-                      </span>
-                      <span className="font-bold text-[#006948] dark:text-emerald-400 font-mono text-xs">
-                        TZS {(dRevenue / 1000000).toFixed(1)}M
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedDealerCode(d.code)}
-                      className="w-full py-1.5 px-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-lg text-[11px] font-bold transition-colors flex items-center justify-center gap-1 cursor-pointer"
-                    >
-                      <span className="material-symbols-outlined text-[14px]">filter_alt</span>
-                      <span>{language === 'sw' ? 'Chuja Dashboard' : 'Filter View'}</span>
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* 5. BRANCHES COMPARISON MATRIX (Desktop/Tablet view only - hidden on mobile) */}
-      {!isBranchStaff && (
-        <div className="hidden md:block space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-[#006948] dark:text-emerald-400 text-[20px]">storefront</span>
-              <h3 className="text-xs font-semibold text-slate-900 dark:text-white uppercase tracking-wider">
-                {t.branchesPerformance} ({getTimeRangeLabel(timeRange, language)})
-              </h3>
-            </div>
-            <button
-              type="button"
-              onClick={() => onSelectTab('branches')}
-              className="text-xs font-semibold text-[#006948] dark:text-emerald-400 hover:underline flex items-center gap-0.5 cursor-pointer"
-            >
-              <span>{t.viewAll}</span>
-              <span className="material-symbols-outlined text-sm">chevron_right</span>
-            </button>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2.5 sm:gap-4">
-            {availableBranchesForFilter.length === 0 ? (
-              <div className="col-span-full py-8 text-center text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800">
-                <span className="material-symbols-outlined text-3xl mb-1 text-slate-300 dark:text-slate-600 block">storefront</span>
-                <p className="font-semibold text-xs">{language === 'sw' ? 'Hakuna tawi lililosajiliwa bado.' : 'No branches registered yet.'}</p>
-              </div>
-            ) : (
-              availableBranchesForFilter.map((b) => {
-                const bUnitsInStock = relevantUnits.filter((u) => u.branchId === b.id && u.status === 'IN STOCK').length;
-                const bSold = filteredSales.filter((s) => s.branchId === b.id).length;
-                const bRevenue = filteredSales.filter((s) => s.branchId === b.id).reduce((acc, s) => acc + s.amount, 0);
-
-                return (
-                <div
-                  key={b.id}
-                  onClick={() => onSelectTab('branches')}
-                  className="bg-white dark:bg-slate-900 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md cursor-pointer transition-all hover:border-[#00855d] flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-emerald-950/80 text-emerald-400 border border-emerald-800/50">
-                        {b.code.split('-').pop()}
-                      </span>
-                      <span className="text-[9px] font-semibold px-1.5 py-0.2 rounded-full bg-emerald-500/10 text-emerald-600 border border-emerald-500/20">
-                        {b.status}
-                      </span>
-                    </div>
-
-                    <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
-                      {b.name}
-                    </h4>
-                    <p className="text-[10px] sm:text-xs text-slate-500 truncate mt-0.5">{b.zone}</p>
-
-                    <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-1.5 text-xs">
-                      <div>
-                        <span className="text-slate-400 block text-[9px] uppercase font-medium">{t.inStock}:</span>
-                        <span className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">{bUnitsInStock} {t.units}</span>
-                      </div>
-                      <div>
-                        <span className="text-slate-400 block text-[9px] uppercase font-medium">{t.sold}:</span>
-                        <span className="font-bold text-blue-600 dark:text-blue-400 text-xs sm:text-sm">{bSold} {t.units}</span>
-                      </div>
-                      <div className="col-span-2 mt-1 pt-1 border-t border-slate-100 dark:border-slate-800/80">
-                        <span className="text-slate-400 block text-[9px] uppercase font-medium">
-                          {language === 'sw' ? `Mapato:` : `Revenue:`}
-                        </span>
-                        <span className="font-bold text-[#006948] dark:text-emerald-400 font-mono text-[11px] sm:text-xs">
-                          TZS {(bRevenue / 1000000).toFixed(1)}M
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            }))}
-          </div>
-        </div>
-      )}
+      {/* 5. SALES ANALYTICS & DEALER GRAPHS */}
+      <SalesChartsSection
+        relevantSales={relevantSales}
+        filteredSales={filteredSales}
+        dealers={dealers}
+        branches={availableBranchesForFilter}
+        timeRange={timeRange}
+        onTimeRangeChange={setTimeRange}
+        isSuperAdmin={isSuperAdmin}
+        selectedDealerCode={selectedDealerCode}
+        onSelectDealer={handleDealerChange}
+        language={language}
+      />
 
       {/* 6. REUSABLE ENTERPRISE RECENT SALES DATA TABLE */}
       <div className="space-y-3">

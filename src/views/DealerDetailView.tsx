@@ -360,76 +360,97 @@ export const DealerDetailView: React.FC<DealerDetailViewProps> = ({
       {/* 3. Key Summary KPI Metrics: Take-In, Take-Out, In-Stock, Revenue */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Metric 1: Total Take-In (Mzigo Ulioingia) */}
-        <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs relative overflow-hidden">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-              {isSw ? 'Mzigo Ulioingia (Take-In)' : 'Total Take-In'}
-            </span>
-            <span className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-[#006948] dark:text-emerald-400 flex items-center justify-center">
-              <span className="material-symbols-outlined text-[18px]">move_to_inbox</span>
-            </span>
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {isSw ? 'Mzigo Ulioingia (Take-In)' : 'Total Take-In'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-[#006948] dark:text-emerald-400 flex items-center justify-center border border-emerald-200/60 dark:border-emerald-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">move_to_inbox</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 dark:text-white">
+                {totalTakeIn}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{t.units}</span>
+            </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-black font-mono text-slate-900 dark:text-white">
-            {totalTakeIn} <span className="text-xs font-normal text-slate-400">{t.units}</span>
-          </div>
-          <div className="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 font-mono">
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 font-mono">
             <span>2W: <strong>{takeIn2W}</strong></span>
             <span>3W: <strong>{takeIn3W}</strong></span>
           </div>
         </div>
 
         {/* Metric 2: Total Take-Out (Mzigo Uliotoka / Mauzo) */}
-        <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs relative overflow-hidden">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">
-              {isSw ? 'Mzigo Uliouzwa (Take-Out)' : 'Total Take-Out'}
-            </span>
-            <span className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 flex items-center justify-center">
-              <span className="material-symbols-outlined text-[18px]">outbox</span>
-            </span>
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {isSw ? 'Mzigo Uliouzwa (Take-Out)' : 'Total Take-Out'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 flex items-center justify-center border border-blue-200/60 dark:border-blue-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">outbox</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold font-mono text-blue-600 dark:text-blue-400">
+                {totalTakeOut}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{t.units}</span>
+            </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-black font-mono text-slate-900 dark:text-white">
-            {totalTakeOut} <span className="text-xs font-normal text-slate-400">{t.units}</span>
-          </div>
-          <div className="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 font-mono">
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 font-mono">
             <span>2W: <strong>{takeOut2W}</strong></span>
             <span>3W: <strong>{takeOut3W}</strong></span>
           </div>
         </div>
 
         {/* Metric 3: Current In-Stock (Stoo Iliyopo Sasa) */}
-        <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs relative overflow-hidden">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
-              {isSw ? 'Stoo ya Sasa (In-Stock)' : 'Current In-Stock'}
-            </span>
-            <span className="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 flex items-center justify-center">
-              <span className="material-symbols-outlined text-[18px]">inventory_2</span>
-            </span>
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 to-yellow-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {isSw ? 'Stoo ya Sasa (In-Stock)' : 'Current In-Stock'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 flex items-center justify-center border border-amber-200/60 dark:border-amber-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">inventory_2</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold font-mono text-amber-600 dark:text-amber-400">
+                {inStockUnits.length}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{t.units}</span>
+            </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-black font-mono text-amber-600 dark:text-amber-300">
-            {inStockUnits.length} <span className="text-xs font-normal text-slate-400">{t.units}</span>
-          </div>
-          <div className="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 font-mono">
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 font-mono">
             <span>2W: <strong>{inStock2W}</strong></span>
             <span>3W: <strong>{inStock3W}</strong></span>
           </div>
         </div>
 
         {/* Metric 4: Revenue & Turnover */}
-        <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs relative overflow-hidden">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
-              {isSw ? 'Mapato ya Mauzo' : 'Sales Revenue'}
-            </span>
-            <span className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-[#006948] dark:text-emerald-400 flex items-center justify-center">
-              <span className="material-symbols-outlined text-[18px]">payments</span>
-            </span>
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-500 to-cyan-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {isSw ? 'Mapato ya Mauzo' : 'Sales Revenue'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-[#006948] dark:text-emerald-400 flex items-center justify-center border border-teal-200/60 dark:border-teal-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">payments</span>
+              </div>
+            </div>
+            <div className="text-xl sm:text-2xl font-extrabold font-mono text-[#006948] dark:text-emerald-400 truncate">
+              TZS {(totalRevenueTZS / 1000000).toFixed(1)}M
+            </div>
           </div>
-          <div className="text-xl sm:text-2xl font-black font-mono text-[#006948] dark:text-emerald-400 truncate">
-            TZS {(totalRevenueTZS / 1000000).toFixed(1)}M
-          </div>
-          <div className="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 font-mono">
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 font-mono">
             <span>Turnover: <strong className="text-emerald-600 dark:text-emerald-400">{turnoverRate}%</strong></span>
             <span>Avg: <strong>{(avgSaleValue / 1000000).toFixed(1)}M</strong></span>
           </div>
@@ -512,7 +533,7 @@ export const DealerDetailView: React.FC<DealerDetailViewProps> = ({
 
           return (
             <div className="space-y-2">
-              <div className="p-3 sm:p-5 rounded-2xl bg-slate-900 border border-slate-800 text-white relative overflow-hidden shadow-inner">
+              <div className="p-3 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white relative overflow-hidden shadow-xs">
                 <svg
                   viewBox={`0 0 ${chartW} ${chartH}`}
                   className="w-full h-44 sm:h-56 overflow-visible select-none"
@@ -521,15 +542,15 @@ export const DealerDetailView: React.FC<DealerDetailViewProps> = ({
                   <defs>
                     {/* Take-In Green Area Gradient */}
                     <linearGradient id="takeInArea" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#10b981" stopOpacity="0.32" />
-                      <stop offset="60%" stopColor="#10b981" stopOpacity="0.08" />
+                      <stop offset="0%" stopColor="#10b981" stopOpacity="0.25" />
+                      <stop offset="60%" stopColor="#10b981" stopOpacity="0.05" />
                       <stop offset="100%" stopColor="#10b981" stopOpacity="0.0" />
                     </linearGradient>
 
                     {/* Take-Out Blue Area Gradient */}
                     <linearGradient id="takeOutArea" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.28" />
-                      <stop offset="60%" stopColor="#3b82f6" stopOpacity="0.06" />
+                      <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.22" />
+                      <stop offset="60%" stopColor="#3b82f6" stopOpacity="0.04" />
                       <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.0" />
                     </linearGradient>
 
@@ -537,28 +558,28 @@ export const DealerDetailView: React.FC<DealerDetailViewProps> = ({
                     <linearGradient id="takeInStroke" x1="0" y1="0" x2="1" y2="0">
                       <stop offset="0%" stopColor="#059669" />
                       <stop offset="50%" stopColor="#10b981" />
-                      <stop offset="100%" stopColor="#34d399" />
+                      <stop offset="100%" stopColor="#006948" />
                     </linearGradient>
 
                     <linearGradient id="takeOutStroke" x1="0" y1="0" x2="1" y2="0">
                       <stop offset="0%" stopColor="#2563eb" />
                       <stop offset="50%" stopColor="#3b82f6" />
-                      <stop offset="100%" stopColor="#60a5fa" />
+                      <stop offset="100%" stopColor="#1d4ed8" />
                     </linearGradient>
 
                     {/* Filter Glows */}
                     <filter id="inLineGlow" x="-20%" y="-20%" width="140%" height="140%">
-                      <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#10b981" floodOpacity="0.4" />
+                      <feDropShadow dx="0" dy="2" stdDeviation="2.5" floodColor="#006948" floodOpacity="0.2" />
                     </filter>
                     <filter id="outLineGlow" x="-20%" y="-20%" width="140%" height="140%">
-                      <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#3b82f6" floodOpacity="0.4" />
+                      <feDropShadow dx="0" dy="2" stdDeviation="2.5" floodColor="#2563eb" floodOpacity="0.2" />
                     </filter>
                   </defs>
 
                   {/* Horizontal Gridlines */}
-                  <line x1="20" y1={padTop} x2={chartW - 20} y2={padTop} stroke="#334155" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                  <line x1="20" y1={padTop + usableH * 0.5} x2={chartW - 20} y2={padTop + usableH * 0.5} stroke="#334155" strokeWidth="1" strokeDasharray="3 3" opacity="0.25" />
-                  <line x1="20" y1={baseY} x2={chartW - 20} y2={baseY} stroke="#334155" strokeWidth="1" opacity="0.4" />
+                  <line x1="20" y1={padTop} x2={chartW - 20} y2={padTop} stroke="#e2e8f0" strokeWidth="1" strokeDasharray="3 3" />
+                  <line x1="20" y1={padTop + usableH * 0.5} x2={chartW - 20} y2={padTop + usableH * 0.5} stroke="#e2e8f0" strokeWidth="1" strokeDasharray="3 3" />
+                  <line x1="20" y1={baseY} x2={chartW - 20} y2={baseY} stroke="#e2e8f0" strokeWidth="1" />
 
                   {/* Shaded Areas */}
                   <path d={inArea} fill="url(#takeInArea)" />

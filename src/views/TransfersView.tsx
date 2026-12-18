@@ -211,8 +211,6 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
             : 'Inter-branch vehicle transfers, dispatch verification, and stock rebalancing'
         }
         icon="local_shipping"
-        badgeText={`${transfers.length} ${language === 'sw' ? 'Uhamisho' : 'Transfers'}`}
-        badgeVariant="info"
         actions={
           <button
             type="button"
@@ -227,64 +225,104 @@ export const TransfersView: React.FC<TransfersViewProps> = ({
 
       {/* 2. Responsive KPI Cards (Strict Rule 10: 2 cards per row on mobile) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
-        <div className="bg-white dark:bg-slate-900 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 truncate">
-              {language === 'sw' ? 'Jumla ya Uhamisho' : 'Total Transfers'}
-            </span>
-            <span className="material-symbols-outlined text-slate-400 text-base">swap_horiz</span>
+        {/* Card 1: Total Transfers */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {language === 'sw' ? 'Jumla ya Uhamisho' : 'Total Transfers'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-200/60 dark:border-blue-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">swap_horiz</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-sans">
+                {transfers.length}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{language === 'sw' ? 'safari' : 'trips'}</span>
+            </div>
           </div>
-          <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white font-sans block">
-            {transfers.length}
-          </span>
-          <span className="text-[10px] sm:text-[11px] text-slate-400 mt-0.5 block truncate">
-            {language === 'sw' ? 'miamala iliyokamilika' : 'transfer dispatches'}
-          </span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+            <span className="truncate">{language === 'sw' ? 'Miamala ya dispatch' : 'Completed dispatches'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 font-bold text-[10px] border border-blue-200/50 dark:border-blue-900">DISPATCH</span>
+          </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 truncate">
-              {language === 'sw' ? 'Vyombo Vilivyohamishwa' : 'Units Relocated'}
-            </span>
-            <span className="material-symbols-outlined text-emerald-500 text-base">two_wheeler</span>
+        {/* Card 2: Units Relocated */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {language === 'sw' ? 'Vyombo Vilivyohamishwa' : 'Units Relocated'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-200/60 dark:border-emerald-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">two_wheeler</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 font-sans">
+                {totalTransferredUnits}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{t.units}</span>
+            </div>
           </div>
-          <span className="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400 font-sans block">
-            {totalTransferredUnits}
-          </span>
-          <span className="text-[10px] sm:text-[11px] text-emerald-500 mt-0.5 block truncate">
-            {t.units} {language === 'sw' ? 'zilizohamishwa' : 're-allocated'}
-          </span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-emerald-600 dark:text-emerald-400">
+            <span className="truncate">{language === 'sw' ? 'Zimebadilishwa matawi' : 'Re-allocated'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] border border-emerald-200/50 dark:border-emerald-900">100%</span>
+          </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 truncate">
-              {language === 'sw' ? 'Matawi Yaliyohusika' : 'Active Branches'}
-            </span>
-            <span className="material-symbols-outlined text-blue-500 text-base">store</span>
+        {/* Card 3: Active Branches */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-cyan-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {language === 'sw' ? 'Matawi Yaliyohusika' : 'Active Branches'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-cyan-50 dark:bg-cyan-950/50 text-cyan-600 dark:text-cyan-400 flex items-center justify-center border border-cyan-200/60 dark:border-cyan-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">store</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400 font-sans">
+                {branches.length}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{language === 'sw' ? 'matawi' : 'branches'}</span>
+            </div>
           </div>
-          <span className="text-xl sm:text-2xl font-black text-blue-600 dark:text-blue-400 font-sans block">
-            {branches.length}
-          </span>
-          <span className="text-[10px] sm:text-[11px] text-blue-400 mt-0.5 block truncate">
-            {language === 'sw' ? 'matawi ya kampuni' : 'company locations'}
-          </span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-blue-500 dark:text-blue-400">
+            <span className="truncate">{language === 'sw' ? 'Vituo vya kampuni' : 'Company locations'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-cyan-50 dark:bg-cyan-950/50 text-cyan-700 dark:text-cyan-300 font-bold text-[10px] border border-cyan-200/50 dark:border-cyan-900">NETWORK</span>
+          </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 truncate">
-              {language === 'sw' ? 'Wastani kwa Muamala' : 'Avg Units/Batch'}
-            </span>
-            <span className="material-symbols-outlined text-purple-500 text-base">pin_invoke</span>
+        {/* Card 4: Avg per Transfer */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-indigo-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {language === 'sw' ? 'Wastani kwa Muamala' : 'Avg Units/Batch'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center border border-purple-200/60 dark:border-purple-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">pin_invoke</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-purple-600 dark:text-purple-400 font-sans">
+                {transfers.length > 0 ? (totalTransferredUnits / transfers.length).toFixed(1) : 0}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{t.units}</span>
+            </div>
           </div>
-          <span className="text-xl sm:text-2xl font-black text-purple-600 dark:text-purple-400 font-sans block">
-            {transfers.length > 0 ? (totalTransferredUnits / transfers.length).toFixed(1) : 0}
-          </span>
-          <span className="text-[10px] sm:text-[11px] text-purple-400 mt-0.5 block truncate">
-            {t.units} / {language === 'sw' ? 'safari' : 'transfer'}
-          </span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-purple-500 dark:text-purple-400">
+            <span className="truncate">{language === 'sw' ? 'Kwa kila uhamisho' : 'Per batch'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 font-bold text-[10px] border border-purple-200/50 dark:border-purple-900">RATIO</span>
+          </div>
         </div>
       </div>
 

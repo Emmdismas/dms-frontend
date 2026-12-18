@@ -375,8 +375,6 @@ export const ExpensesView: React.FC<ExpensesViewProps> = ({
             : 'Track and analyze operating expenses, utility bills, and branch cost allocation'
         }
         icon="receipt_long"
-        badgeText={`${filteredExpenses.length} ${isSw ? 'Miamala' : 'Records'}`}
-        badgeVariant="warning"
         actions={
           <button
             type="button"
@@ -391,64 +389,92 @@ export const ExpensesView: React.FC<ExpensesViewProps> = ({
 
       {/* 2. Responsive KPI Cards (Strict Rule 10: 2 cards per row on mobile) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
-        <div className="bg-white dark:bg-slate-900 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 truncate">
-              {isSw ? 'Jumla Iliyochujwa' : 'Filtered Total'}
+        {/* Card 1: Filtered Total */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-rose-500 to-red-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {isSw ? 'Jumla Iliyochujwa' : 'Filtered Total'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 flex items-center justify-center border border-rose-200/60 dark:border-rose-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">payments</span>
+              </div>
+            </div>
+            <span className="text-xl sm:text-2xl font-black text-rose-600 dark:text-rose-400 font-mono block truncate">
+              TZS {filteredTotalAmount.toLocaleString()}
             </span>
-            <span className="material-symbols-outlined text-rose-500 text-base">payments</span>
           </div>
-          <span className="text-xl sm:text-2xl font-black text-rose-600 dark:text-rose-400 font-mono block truncate">
-            TZS {filteredTotalAmount.toLocaleString()}
-          </span>
-          <span className="text-[10px] sm:text-[11px] text-slate-400 mt-0.5 block truncate">
-            {filteredExpenses.length} {isSw ? 'miamala' : 'entries'}
-          </span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+            <span className="truncate">{filteredExpenses.length} {isSw ? 'miamala' : 'entries'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 font-bold text-[10px] border border-rose-200/50 dark:border-rose-900">COST</span>
+          </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 truncate">
-              {isSw ? 'Matumizi ya Leo' : 'Today\'s Expenses'}
+        {/* Card 2: Today's Expenses */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 to-yellow-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 truncate">
+                {isSw ? 'Matumizi ya Leo' : 'Today\'s Expenses'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center border border-amber-200/60 dark:border-amber-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">today</span>
+              </div>
+            </div>
+            <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white font-mono block truncate">
+              TZS {todayTotalAmount.toLocaleString()}
             </span>
-            <span className="material-symbols-outlined text-amber-500 text-base">today</span>
           </div>
-          <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white font-mono block truncate">
-            TZS {todayTotalAmount.toLocaleString()}
-          </span>
-          <span className="text-[10px] sm:text-[11px] text-amber-500 mt-0.5 block truncate">
-            {todayExpenses.length} {isSw ? 'leo' : 'today'}
-          </span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-amber-600 dark:text-amber-400">
+            <span className="truncate">{todayExpenses.length} {isSw ? 'risiti za leo' : 'receipts today'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 font-bold text-[10px] border border-amber-200/50 dark:border-amber-900">TODAY</span>
+          </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 truncate">
-              {isSw ? 'Mwezi Huu (MTD)' : 'This Month'}
+        {/* Card 3: This Month (MTD) */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 truncate">
+                {isSw ? 'Mwezi Huu (MTD)' : 'This Month'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-200/60 dark:border-blue-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">calendar_month</span>
+              </div>
+            </div>
+            <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white font-mono block truncate">
+              TZS {(monthTotalAmount / 1000000).toFixed(2)}M
             </span>
-            <span className="material-symbols-outlined text-blue-500 text-base">calendar_month</span>
           </div>
-          <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white font-mono block truncate">
-            TZS {(monthTotalAmount / 1000000).toFixed(2)}M
-          </span>
-          <span className="text-[10px] sm:text-[11px] text-blue-500 mt-0.5 block truncate">
-            {monthExpenses.length} {isSw ? 'mwezi huu' : 'this month'}
-          </span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-blue-500 dark:text-blue-400">
+            <span className="truncate">{monthExpenses.length} {isSw ? 'mwezi huu' : 'this month'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 font-bold text-[10px] border border-blue-200/50 dark:border-blue-900">MTD</span>
+          </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 truncate">
-              {isSw ? 'Wastani kwa Muamala' : 'Avg per Entry'}
+        {/* Card 4: Avg per Entry */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-indigo-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 truncate">
+                {isSw ? 'Wastani kwa Muamala' : 'Avg per Entry'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center border border-purple-200/60 dark:border-purple-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">monitoring</span>
+              </div>
+            </div>
+            <span className="text-xl sm:text-2xl font-black text-purple-600 dark:text-purple-400 font-mono block truncate">
+              TZS {filteredExpenses.length > 0 ? Math.round(filteredTotalAmount / filteredExpenses.length).toLocaleString() : 0}
             </span>
-            <span className="material-symbols-outlined text-purple-500 text-base">monitoring</span>
           </div>
-          <span className="text-xl sm:text-2xl font-black text-purple-600 dark:text-purple-400 font-mono block truncate">
-            TZS {filteredExpenses.length > 0 ? Math.round(filteredTotalAmount / filteredExpenses.length).toLocaleString() : 0}
-          </span>
-          <span className="text-[10px] sm:text-[11px] text-purple-400 mt-0.5 block truncate">
-            {isSw ? 'kwa kila risiti' : 'per expense receipt'}
-          </span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-purple-500 dark:text-purple-400">
+            <span className="truncate">{isSw ? 'kwa kila risiti' : 'per receipt'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 font-bold text-[10px] border border-purple-200/50 dark:border-purple-900">AVG</span>
+          </div>
         </div>
       </div>
 

@@ -10,4 +10,6 @@ export { QuickChassisChip } from './QuickChassisChip';
 export type { QuickChassisChipProps } from './QuickChassisChip';
 export { SelectBox } from './SelectBox';
 export type { SelectBoxProps, SelectOption } from './SelectBox';
+export { StatCard } from './StatCard';
+export type { StatCardProps, CardThemeVariant } from './StatCard';
 export { ErrorBoundary } from './ErrorBoundary';

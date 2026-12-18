@@ -406,55 +406,70 @@ export const DealersView: React.FC<DealersViewProps> = ({
       key: 'actions',
       header: isSw ? 'Chaguzi' : 'Actions',
       align: 'center',
-      width: '70px',
+      width: '180px',
       accessor: (d) => {
         const isActive = d.status === 'Active';
         return (
-          <ActionMenu
-            triggerIcon="more_vert"
-            items={[
-              {
-                label: isSw ? 'Tazama Taarifa' : 'View Details',
-                icon: 'visibility',
-                onClick: () => setSelectedDealerDetail(d),
-              },
-              {
-                label: isSw ? `Ingia: ${d.ownerName || d.name}` : `Login: ${d.ownerName || d.name}`,
-                icon: 'login',
-                disabled: !isActive,
-                onClick: () => onImpersonateDealer(d),
-              },
-              {
-                label: isSw ? 'Weka Nenosiri' : 'Reset Password',
-                icon: 'lock_reset',
-                onClick: () => {
-                  setResetPwDealer(d);
-                  setNewPassword(d.password || '123456');
-                },
-              },
-              {
-                label: isSw ? 'Hariri' : 'Edit',
-                icon: 'edit',
-                onClick: () => handleOpenEditModal(d),
-              },
-              {
-                label: isActive ? (isSw ? 'Sitisha (Inactive)' : 'Deactivate') : (isSw ? 'Amilisha (Active)' : 'Activate'),
-                icon: isActive ? 'toggle_off' : 'toggle_on',
-                onClick: () => handleToggleStatus(d),
-              },
-              {
-                divider: true,
-                label: '',
-                onClick: () => {},
-              },
-              {
-                label: isSw ? 'Futa Dealer' : 'Delete Dealer',
-                icon: 'delete',
-                danger: true,
-                onClick: () => setDeletingDealer(d),
-              },
-            ]}
-          />
+          <div className="flex items-center justify-center gap-1.5 flex-nowrap">
+            {/* View Full Details Button */}
+            <button
+              type="button"
+              onClick={() => setSelectedDealerDetail(d)}
+              className="px-2.5 py-1 rounded-lg bg-[#006948] hover:bg-[#005a3e] active:scale-95 text-white text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer shadow-2xs"
+              title={isSw ? 'Tazama Taarifa Kamili' : 'View Full Details'}
+            >
+              <span className="material-symbols-outlined text-[15px]">visibility</span>
+              <span>{isSw ? 'Tazama' : 'View'}</span>
+            </button>
+
+            {/* Impersonate / Login as Dealer */}
+            <button
+              type="button"
+              disabled={!isActive}
+              onClick={() => onImpersonateDealer(d)}
+              className={`p-1.5 rounded-lg border transition-all cursor-pointer shadow-2xs ${
+                isActive
+                  ? 'bg-amber-50 hover:bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200 dark:border-amber-800'
+                  : 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed opacity-50'
+              }`}
+              title={isSw ? `Ingia Kama: ${d.ownerName || d.name}` : `Login as: ${d.ownerName || d.name}`}
+            >
+              <span className="material-symbols-outlined text-[15px] block">login</span>
+            </button>
+
+            {/* Edit */}
+            <button
+              type="button"
+              onClick={() => handleOpenEditModal(d)}
+              className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer shadow-2xs"
+              title={isSw ? 'Hariri Dealer' : 'Edit Dealer'}
+            >
+              <span className="material-symbols-outlined text-[15px] block">edit</span>
+            </button>
+
+            {/* Reset Password */}
+            <button
+              type="button"
+              onClick={() => {
+                setResetPwDealer(d);
+                setNewPassword(d.password || '123456');
+              }}
+              className="p-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border border-purple-200 dark:border-purple-800 transition-all cursor-pointer shadow-2xs"
+              title={isSw ? 'Weka Nenosiri Jipya' : 'Reset Password'}
+            >
+              <span className="material-symbols-outlined text-[15px] block">lock_reset</span>
+            </button>
+
+            {/* Delete */}
+            <button
+              type="button"
+              onClick={() => setDeletingDealer(d)}
+              className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200 dark:border-rose-800 transition-all cursor-pointer shadow-2xs"
+              title={isSw ? 'Futa Dealer' : 'Delete Dealer'}
+            >
+              <span className="material-symbols-outlined text-[15px] block">delete</span>
+            </button>
+          </div>
         );
       },
     },
@@ -559,17 +574,12 @@ export const DealersView: React.FC<DealersViewProps> = ({
             ? 'Orodha na usimamizi wa ma-dealer wote na matawi yao nchini.'
             : 'Directory and administrative management of all nationwide dealers.'
         }
-        theme="admin"
-        badge={{
-          text: `${totalDealersCount} ${isSw ? 'Wamesajiliwa' : 'Registered'}`,
-          variant: 'amber',
-          pulse: true,
-        }}
+        theme="dealer"
         actions={
           <button
             type="button"
             onClick={handleOpenAddModal}
-            className="w-full sm:w-auto px-4 py-2.5 bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-semibold text-xs rounded-xl shadow-md flex items-center justify-center gap-1.5 cursor-pointer transition-all shrink-0 min-h-[40px]"
+            className="w-full sm:w-auto px-4 py-2.5 bg-white hover:bg-emerald-50 active:scale-95 text-[#006948] font-bold text-xs rounded-xl shadow-md flex items-center justify-center gap-1.5 cursor-pointer transition-all shrink-0 min-h-[40px]"
           >
             <span className="material-symbols-outlined text-[18px]">add_business</span>
             <span>{isSw ? 'Ongeza Dealer Mpya' : 'Add New Dealer'}</span>
@@ -580,84 +590,104 @@ export const DealersView: React.FC<DealersViewProps> = ({
       {/* METRIC STAT CARDS (Strict Rule: 2 cards per row on mobile, col-6/grid-cols-2) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Card 1: Total Dealers */}
-        <div className={`p-4 rounded-2xl border transition-all ${
-          isDarkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200/80 shadow-xs'
-        }`}>
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-              {isSw ? 'Jumla ya Ma-Dealer' : 'Total Dealers'}
-            </span>
-            <div className="w-8 h-8 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center">
-              <span className="material-symbols-outlined text-base">hub</span>
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
+                {isSw ? 'Jumla ya Ma-Dealer' : 'Total Dealers'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-200/60 dark:border-blue-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">hub</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-sans">
+                {totalDealersCount}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{isSw ? 'kampuni' : 'dealers'}</span>
             </div>
           </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className={`text-2xl sm:text-3xl font-black ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
-              {totalDealersCount}
-            </span>
-            <span className="text-[11px] font-medium text-slate-400">{isSw ? 'kampuni' : 'dealers'}</span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+            <span className="truncate">{isSw ? 'Mtandao nchi nzima' : 'Nationwide'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 font-bold text-[10px] border border-blue-200/50 dark:border-blue-900">ERP</span>
           </div>
         </div>
 
         {/* Card 2: Active Dealers */}
-        <div className={`p-4 rounded-2xl border transition-all ${
-          isDarkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200/80 shadow-xs'
-        }`}>
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-              {isSw ? 'Walio Kazini (Active)' : 'Active Dealers'}
-            </span>
-            <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
-              <span className="material-symbols-outlined text-base">verified</span>
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
+                {isSw ? 'Walio Kazini (Active)' : 'Active Dealers'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-200/60 dark:border-emerald-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">verified</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 font-sans">
+                {activeDealersCount}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{isSw ? 'hai' : 'active'}</span>
             </div>
           </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl sm:text-3xl font-black text-emerald-500">
-              {activeDealersCount}
-            </span>
-            <span className="text-[11px] font-medium text-emerald-600/80">
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-emerald-600 dark:text-emerald-400">
+            <span className="truncate">{isSw ? 'Utekelezaji wa biashara' : 'Operational'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] border border-emerald-200/50 dark:border-emerald-900">
               {totalDealersCount > 0 ? `${Math.round((activeDealersCount / totalDealersCount) * 100)}%` : '0%'}
             </span>
           </div>
         </div>
 
         {/* Card 3: Inactive / Suspended */}
-        <div className={`p-4 rounded-2xl border transition-all ${
-          isDarkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200/80 shadow-xs'
-        }`}>
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-              {isSw ? 'Waliositishwa (Inactive)' : 'Inactive / Suspended'}
-            </span>
-            <div className="w-8 h-8 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center">
-              <span className="material-symbols-outlined text-base">block</span>
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-rose-500 to-red-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
+                {isSw ? 'Waliositishwa (Inactive)' : 'Inactive / Suspended'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 flex items-center justify-center border border-rose-200/60 dark:border-rose-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">block</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400 font-sans">
+                {inactiveDealersCount}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{isSw ? 'imefungwa' : 'locked'}</span>
             </div>
           </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl sm:text-3xl font-black text-rose-500">
-              {inactiveDealersCount}
-            </span>
-            <span className="text-[11px] font-medium text-rose-400">{isSw ? 'imezimwa' : 'locked'}</span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-rose-500 dark:text-rose-400">
+            <span className="truncate">{isSw ? 'Akaunti zilizositishwa' : 'Suspended'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 font-bold text-[10px] border border-rose-200/50 dark:border-rose-900">STATUS</span>
           </div>
         </div>
 
         {/* Card 4: Total Branches */}
-        <div className={`p-4 rounded-2xl border transition-all ${
-          isDarkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200/80 shadow-xs'
-        }`}>
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-              {isSw ? 'Matawi Yote Mtandaoni' : 'Total Branches'}
-            </span>
-            <div className="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center">
-              <span className="material-symbols-outlined text-base">storefront</span>
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-indigo-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
+                {isSw ? 'Matawi Yote Mtandaoni' : 'Total Branches'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center border border-purple-200/60 dark:border-purple-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">storefront</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-purple-600 dark:text-purple-400 font-sans">
+                {totalBranchesCount}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{isSw ? 'matawi' : 'branches'}</span>
             </div>
           </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className={`text-2xl sm:text-3xl font-black ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
-              {totalBranchesCount}
-            </span>
-            <span className="text-[11px] font-medium text-slate-400">{isSw ? 'matawi' : 'branches'}</span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-purple-500 dark:text-purple-400">
+            <span className="truncate">{isSw ? 'Mtandao wa vituo vya mauzo' : 'Outlets network'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 font-bold text-[10px] border border-purple-200/50 dark:border-purple-900">LOCATIONS</span>
           </div>
         </div>
       </div>

@@ -163,6 +163,8 @@ export interface Translations {
   period7Days: string;
   period30Days: string;
   periodMtd: string;
+  periodYtd: string;
+  periodCustom: string;
   salesByBranchTitle: string;
   colMarketShare: string;
 
@@ -361,6 +363,8 @@ export const translations: Record<Language, Translations> = {
     period7Days: 'Siku 7 Zilizopita',
     period30Days: 'Siku 30 Zilizopita',
     periodMtd: 'Mwezi Huu (MTD)',
+    periodYtd: 'Mwaka Huu (YTD)',
+    periodCustom: 'Tarehe Maalum',
     salesByBranchTitle: 'Ripoti ya Mauzo na Ufanisi kwa Kila Tawi',
     colMarketShare: 'Gawanyo la Soko (%)',
 
@@ -555,6 +559,8 @@ export const translations: Record<Language, Translations> = {
     period7Days: 'Last 7 Days',
     period30Days: 'Last 30 Days',
     periodMtd: 'This Month (MTD)',
+    periodYtd: 'This Year (YTD)',
+    periodCustom: 'Custom Range',
     salesByBranchTitle: 'Branch Sales & Performance Breakdown',
     colMarketShare: 'Market Share (%)',
 

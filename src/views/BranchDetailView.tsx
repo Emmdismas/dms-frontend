@@ -102,55 +102,99 @@ export const BranchDetailView: React.FC<BranchDetailViewProps> = ({
 
       {/* Metrics Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-        <div className="bg-white dark:bg-slate-900 p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">
-            {t.inStock}
-          </span>
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-xl sm:text-3xl font-black text-slate-900 dark:text-white">{inStockUnits.length}</span>
-            <span className="text-xs sm:text-sm font-bold text-slate-400">{t.units}</span>
+        {/* Card 1: In Stock */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {t.inStock}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-200/60 dark:border-emerald-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">check_circle</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-sans">{inStockUnits.length}</span>
+              <span className="text-xs font-semibold text-slate-400">{t.units}</span>
+            </div>
           </div>
-          <p className="text-[10px] sm:text-xs text-slate-400 mt-1 truncate">{language === 'sw' ? 'Ipo stoo sasa' : 'Ready in branch'}</p>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-emerald-600 dark:text-emerald-400">
+            <span className="truncate">{language === 'sw' ? 'Ipo stoo sasa' : 'Ready in branch'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] border border-emerald-200/50 dark:border-emerald-900">READY</span>
+          </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">
-            {t.sold}
-          </span>
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-xl sm:text-3xl font-black text-blue-600 dark:text-blue-400">{branchSales.length}</span>
-            <span className="text-xs sm:text-sm font-bold text-slate-400">{t.units}</span>
+        {/* Card 2: Sold */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {t.sold}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-200/60 dark:border-blue-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">point_of_sale</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400 font-sans">{branchSales.length}</span>
+              <span className="text-xs font-semibold text-slate-400">{t.units}</span>
+            </div>
           </div>
-          <p className="text-[10px] sm:text-xs text-slate-400 mt-1 truncate">{language === 'sw' ? 'Mauzo yaliyofanyika' : 'Total sales'}</p>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-blue-500 dark:text-blue-400">
+            <span className="truncate">{language === 'sw' ? 'Mauzo yaliyofanyika' : 'Total sales'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 font-bold text-[10px] border border-blue-200/50 dark:border-blue-900">PAID</span>
+          </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">
-            {t.totalRevenueTitle}
-          </span>
-          <div className="flex items-baseline gap-1">
-            <span className="text-base sm:text-2xl lg:text-3xl font-black text-[#006948] dark:text-emerald-400 font-mono truncate">
-              TZS {(totalRevenue / 1000000).toFixed(1)}M
-            </span>
+        {/* Card 3: Total Revenue */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-500 to-cyan-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {t.totalRevenueTitle}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-teal-50 dark:bg-teal-950/50 text-teal-600 dark:text-teal-400 flex items-center justify-center border border-teal-200/60 dark:border-teal-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">payments</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1">
+              <span className="text-xl sm:text-2xl font-extrabold text-[#006948] dark:text-emerald-400 font-mono truncate">
+                TZS {(totalRevenue / 1000000).toFixed(1)}M
+              </span>
+            </div>
           </div>
-          <p className="text-[10px] sm:text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-1 truncate">
-            {language === 'sw' ? 'Jumla ya mapato' : 'Branch revenue'}
-          </p>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-teal-600 dark:text-teal-400 font-medium">
+            <span className="truncate">{language === 'sw' ? 'Jumla ya mapato' : 'Branch revenue'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 font-bold text-[10px] border border-teal-200/50 dark:border-teal-900">ERP</span>
+          </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">
-            {language === 'sw' ? 'Uwezo wa Stoo' : 'Storage Space'}
-          </span>
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-xl sm:text-3xl font-black text-purple-600 dark:text-purple-400">
-              {branchUnits.length}
-            </span>
-            <span className="text-xs sm:text-sm font-bold text-slate-400">/ 50</span>
+        {/* Card 4: Storage Space */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-indigo-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {language === 'sw' ? 'Uwezo wa Stoo' : 'Storage Space'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center border border-purple-200/60 dark:border-purple-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">warehouse</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-purple-600 dark:text-purple-400 font-sans">
+                {branchUnits.length}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">/ 50 {t.units}</span>
+            </div>
           </div>
-          <p className="text-[10px] sm:text-xs text-slate-400 mt-1 truncate">
-            {Math.round((branchUnits.length / 50) * 100)}% {language === 'sw' ? 'nafasi imetumika' : 'capacity used'}
-          </p>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-purple-500 dark:text-purple-400">
+            <span className="truncate">{Math.round((branchUnits.length / 50) * 100)}% {language === 'sw' ? 'imetumika' : 'capacity used'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 font-bold text-[10px] border border-purple-200/50 dark:border-purple-900">CAPACITY</span>
+          </div>
         </div>
       </div>
 

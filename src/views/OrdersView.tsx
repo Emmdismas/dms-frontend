@@ -210,8 +210,6 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
             : 'Factory motorcycle supplier orders, container shipments, and receiving'
         }
         icon="factory"
-        badgeText={`${totalUnits} ${t.units}`}
-        badgeVariant="info"
         actions={
           <button
             type="button"
@@ -226,60 +224,104 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
 
       {/* 2. Responsive KPI Cards (Strict Rule 10: 2 per row on mobile) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
-        <div className="bg-white dark:bg-slate-900 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 truncate">
-              {language === 'sw' ? 'Oda Zote' : 'Total Orders'}
-            </span>
-            <span className="material-symbols-outlined text-slate-400 text-base">receipt_long</span>
+        {/* Card 1: Total Orders */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {language === 'sw' ? 'Oda Zote' : 'Total Orders'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-200/60 dark:border-blue-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">receipt_long</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-sans">
+                {orders.length}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{language === 'sw' ? 'oda' : 'orders'}</span>
+            </div>
           </div>
-          <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white font-sans block">
-            {orders.length}
-          </span>
-          <span className="text-[10px] sm:text-[11px] text-slate-400 mt-0.5 block">
-            {language === 'sw' ? 'Mizigo iliyoagizwa' : 'Purchase orders'}
-          </span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+            <span className="truncate">{language === 'sw' ? 'Mizigo iliyoagizwa' : 'Purchase orders'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 font-bold text-[10px] border border-blue-200/50 dark:border-blue-900">FACTORY</span>
+          </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 truncate">
-              {language === 'sw' ? 'Idadi ya Vyombo' : 'Total Units'}
-            </span>
-            <span className="material-symbols-outlined text-emerald-500 text-base">two_wheeler</span>
+        {/* Card 2: Total Units */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {language === 'sw' ? 'Idadi ya Vyombo' : 'Total Units'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-200/60 dark:border-emerald-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">two_wheeler</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 font-sans">
+                {totalUnits}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{t.units}</span>
+            </div>
           </div>
-          <span className="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400 font-sans block">
-            {totalUnits}
-          </span>
-          <span className="text-[10px] sm:text-[11px] text-emerald-500 mt-0.5 block">{t.units}</span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-emerald-600 dark:text-emerald-400">
+            <span className="truncate">{language === 'sw' ? 'Vyombo kwenye makontena' : 'In containers'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] border border-emerald-200/50 dark:border-emerald-900">FLEET</span>
+          </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 truncate">
-              {language === 'sw' ? 'Safarini / Bandarini' : 'In Transit'}
-            </span>
-            <span className="material-symbols-outlined text-blue-500 text-base">directions_boat</span>
+        {/* Card 3: In Transit */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-cyan-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {language === 'sw' ? 'Safarini / Bandarini' : 'In Transit'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-cyan-50 dark:bg-cyan-950/50 text-cyan-600 dark:text-cyan-400 flex items-center justify-center border border-cyan-200/60 dark:border-cyan-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">directions_boat</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400 font-sans">
+                {inTransitCount}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{language === 'sw' ? 'oda' : 'shipments'}</span>
+            </div>
           </div>
-          <span className="text-xl sm:text-2xl font-black text-blue-600 dark:text-blue-400 font-sans block">
-            {inTransitCount}
-          </span>
-          <span className="text-[10px] sm:text-[11px] text-blue-400 mt-0.5 block">
-            {language === 'sw' ? 'Inasubiri bandari' : 'Awaiting arrival'}
-          </span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-blue-500 dark:text-blue-400">
+            <span className="truncate">{language === 'sw' ? 'Inasubiri bandarini' : 'Awaiting arrival'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-cyan-50 dark:bg-cyan-950/50 text-cyan-700 dark:text-cyan-300 font-bold text-[10px] border border-cyan-200/50 dark:border-cyan-900">TRANSIT</span>
+          </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 truncate">
-              {language === 'sw' ? 'Thamani Jumla' : 'Total Value'}
-            </span>
-            <span className="material-symbols-outlined text-purple-500 text-base">payments</span>
+        {/* Card 4: Total Value */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-indigo-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {language === 'sw' ? 'Thamani Jumla' : 'Total Value'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center border border-purple-200/60 dark:border-purple-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">payments</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-purple-600 dark:text-purple-400 font-mono">
+                {(totalAmountTZS / 1000000000).toFixed(2)}B
+              </span>
+              <span className="text-xs font-semibold text-slate-400">TZS</span>
+            </div>
           </div>
-          <span className="text-xl sm:text-2xl font-black text-purple-600 dark:text-purple-400 font-sans block">
-            {(totalAmountTZS / 1000000000).toFixed(2)}B
-          </span>
-          <span className="text-[10px] sm:text-[11px] text-purple-400 mt-0.5 block">TZS Bilioni</span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-purple-500 dark:text-purple-400">
+            <span className="truncate">{language === 'sw' ? 'Gharama ya kuagiza' : 'Invoiced value'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 font-bold text-[10px] border border-purple-200/50 dark:border-purple-900">VALUE</span>
+          </div>
         </div>
       </div>
 

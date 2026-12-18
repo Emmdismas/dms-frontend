@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { VehicleModel, AuthUser, PriceHistoryEntry, Dealer } from '../types';
 import { Language, translations } from '../i18n/translations';
 import { dealerPricingService } from '../services/dealerPricingService';
+import { ActionMenu } from '../components/common/ActionMenu';
+import { PageHeaderBanner } from '../components/common';
 
 interface PricingViewProps {
   models: VehicleModel[];
@@ -205,121 +207,121 @@ export const PricingView: React.FC<PricingViewProps> = ({
         </div>
       )}
 
-      {/* 1. EXECUTIVE HEADER */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-start sm:items-center gap-3.5">
-          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-[#006948] via-[#005a3e] to-[#00422c] text-white flex items-center justify-center shadow-md shadow-emerald-950/20 ring-4 ring-emerald-500/10 shrink-0">
-            <span className="material-symbols-outlined text-[26px]">price_change</span>
-          </div>
-
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white font-sans">
-                {isSuperAdmin
-                  ? (isSw ? `Orodha ya Bei: ${activeDealer?.name || selectedDealerCode}` : `Pricing Catalog: ${activeDealer?.name || selectedDealerCode}`)
-                  : (isSw ? `Orodha ya Bei za Kiwandani - ${currentUser?.dealerName || 'Dealer'}` : `Factory Buying Cost Catalog - ${currentUser?.dealerName || 'Dealer'}`)}
-              </h2>
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-[#006948] dark:text-emerald-400 border border-emerald-200/70 dark:border-emerald-800/60">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                {models.length} {isSw ? 'Miundo Inayotumika' : 'Active Models'}
-              </span>
-            </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              {isSw 
-                ? 'Weka bei ya kununulia kiwandani na uone mwenendo wa bei (trend) kwa kila chombo. Bei za kuuzia na faida huingizwa wakati wa mauzo kulingana na mteja.'
-                : 'Manage supplier buying cost and track price trends per model. Selling prices and realized profit are captured per transaction at point of sale.'}
-            </p>
-          </div>
-        </div>
-
-        {/* Pricing Notice */}
-        <div className="p-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 flex items-center gap-2 text-xs text-emerald-900 dark:text-emerald-300 max-w-sm">
-          <span className="material-symbols-outlined text-emerald-600 dark:text-emerald-400 text-base shrink-0">
-            verified
-          </span>
-          <span className="text-[11px] leading-tight">
-            {isSw 
-              ? 'Mzigo mpya unapoingia stoo hupokea bei ya kununulia iliyopo kwenye kipindi husika. Bei za kuuzia zinarikodiwa kwenye mauzo.' 
-              : 'New stock deliveries inherit active factory cost. Selling prices and profit are recorded during sale.'}
-          </span>
-        </div>
-      </div>
+      {/* 1. Page Header Banner */}
+      <PageHeaderBanner
+        icon="price_change"
+        title={
+          isSuperAdmin
+            ? (isSw ? `Orodha ya Bei: ${activeDealer?.name || selectedDealerCode}` : `Pricing Catalog: ${activeDealer?.name || selectedDealerCode}`)
+            : (isSw ? `Orodha ya Bei za Kiwandani - ${currentUser?.dealerName || 'Dealer'}` : `Factory Buying Cost Catalog - ${currentUser?.dealerName || 'Dealer'}`)
+        }
+        subtitle={
+          isSw 
+            ? 'Weka bei ya kununulia kiwandani na ufuatilie mwenendo wa bei. Mzigo mpya unapoingia stoo hupokea bei rasmi ya kiwanda.'
+            : 'Manage supplier buying cost and track price trends per model. New stock deliveries inherit active factory cost.'
+        }
+        theme="dealer"
+      />
 
       {/* 2. STATS SUMMARY CARDS */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        {/* Total Models & Stock */}
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-              {isSw ? 'Pikipiki Stoo' : 'In-Stock Fleet'}
-            </span>
-            <span className="material-symbols-outlined text-slate-400 text-lg">two_wheeler</span>
+        {/* Card 1: Total Models & Stock */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-slate-500 to-slate-700 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
+                {isSw ? 'Pikipiki Stoo' : 'In-Stock Fleet'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center border border-slate-200 dark:border-slate-700 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">two_wheeler</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-sans">
+                {totalStockCount}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{isSw ? 'Vyombo' : 'Units'}</span>
+            </div>
           </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-black text-slate-900 dark:text-white font-mono">
-              {totalStockCount}
-            </span>
-            <span className="text-xs text-slate-500 font-semibold">{isSw ? 'Vyombo' : 'Units'}</span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+            <span className="truncate">{models.length} {isSw ? 'Miundo' : 'Models'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-bold text-[10px] border border-slate-200 dark:border-slate-700">FLEET</span>
           </div>
-          <span className="text-[11px] text-slate-400 mt-1 block">
-            {models.length} {isSw ? 'Miundo Tofauti' : 'Catalog Models'}
-          </span>
         </div>
 
-        {/* Total Cost Asset Value */}
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-              {isSw ? 'Mtaji wa Stoo (Cost)' : 'Inventory Cost Value'}
-            </span>
-            <span className="material-symbols-outlined text-emerald-600 dark:text-emerald-400 text-lg">account_balance</span>
+        {/* Card 2: Total Cost Asset Value */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
+                {isSw ? 'Mtaji wa Stoo (Cost)' : 'Inventory Cost Value'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-200/60 dark:border-emerald-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">account_balance</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-xl sm:text-2xl font-extrabold text-[#006948] dark:text-emerald-400 font-mono truncate">
+                TZS {(totalCostValue / 1000000).toFixed(1)}M
+              </span>
+            </div>
           </div>
-          <div className="mt-2">
-            <span className="text-lg sm:text-xl font-black text-[#006948] dark:text-emerald-300 font-mono">
-              TZS {(totalCostValue / 1000000).toFixed(1)}M
-            </span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-emerald-600 dark:text-emerald-400">
+            <span className="truncate">{isSw ? 'Thamani ya kununulia' : 'Factory cost'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] border border-emerald-200/50 dark:border-emerald-900">ASSET</span>
           </div>
-          <span className="text-[11px] text-slate-400 mt-1 block">
-            {isSw ? 'Gharama ya kununua mzigo stoo' : 'Total factory cost of inventory'}
-          </span>
         </div>
 
-        {/* 2W Models */}
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-              {isSw ? 'Miundo ya Pikipiki (2W)' : '2W Models'}
-            </span>
-            <span className="material-symbols-outlined text-blue-500 text-lg">two_wheeler</span>
+        {/* Card 3: 2W Models */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
+                {isSw ? 'Miundo ya Pikipiki (2W)' : '2W Models'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-200/60 dark:border-blue-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">two_wheeler</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400 font-sans">
+                {models.filter((m) => m.type === '2W').length}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{isSw ? 'Chapa' : 'Brands'}</span>
+            </div>
           </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-black text-slate-900 dark:text-white font-mono">
-              {models.filter((m) => m.type === '2W').length}
-            </span>
-            <span className="text-xs text-slate-500 font-semibold">{isSw ? 'Chapa' : 'Brands'}</span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-blue-500 dark:text-blue-400">
+            <span className="truncate">HLX 125, Boxer, RTR</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 font-bold text-[10px] border border-blue-200/50 dark:border-blue-900">2W</span>
           </div>
-          <span className="text-[11px] text-slate-400 mt-1 block">
-            HLX 125, Boxer BM150, Apache RTR
-          </span>
         </div>
 
-        {/* 3W Models */}
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-              {isSw ? 'Miundo ya Bajaj (3W)' : '3W Models'}
-            </span>
-            <span className="material-symbols-outlined text-amber-500 text-lg">electric_rickshaw</span>
+        {/* Card 4: 3W Models */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 to-yellow-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
+                {isSw ? 'Miundo ya Bajaj (3W)' : '3W Models'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center border border-amber-200/60 dark:border-amber-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">electric_rickshaw</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400 font-sans">
+                {models.filter((m) => m.type === '3W').length}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{isSw ? 'Chapa' : 'Brands'}</span>
+            </div>
           </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-black text-slate-900 dark:text-white font-mono">
-              {models.filter((m) => m.type === '3W').length}
-            </span>
-            <span className="text-xs text-slate-500 font-semibold">{isSw ? 'Chapa' : 'Brands'}</span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-amber-600 dark:text-amber-400">
+            <span className="truncate">King Deluxe, Maxima</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 font-bold text-[10px] border border-amber-200/50 dark:border-amber-900">3W</span>
           </div>
-          <span className="text-[11px] text-slate-400 mt-1 block">
-            King Deluxe, Maxima Z
-          </span>
         </div>
       </div>
 
@@ -400,7 +402,7 @@ export const PricingView: React.FC<PricingViewProps> = ({
                 <th className="py-3.5 px-4 border-r border-white/15 text-center whitespace-nowrap">{isSw ? 'Tarehe ya Kuanza' : 'Start Date'}</th>
                 <th className="py-3.5 px-4 border-r border-white/15 text-center whitespace-nowrap">{isSw ? 'Tarehe ya Kuisha' : 'End Date'}</th>
                 <th className="py-3.5 px-4 border-r border-white/15 text-center whitespace-nowrap">{isSw ? 'Hali ya Bei' : 'Status'}</th>
-                <th className="py-3.5 px-4 text-center whitespace-nowrap">{isSw ? 'Vitendo' : 'Actions'}</th>
+                <th className="py-3.5 px-4 text-center whitespace-nowrap">{isSw ? 'Chaguzi' : 'Actions'}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800 font-sans">
@@ -444,7 +446,7 @@ export const PricingView: React.FC<PricingViewProps> = ({
 
                     {/* Brand */}
                     <td className="py-3.5 px-4 border-r border-slate-200 dark:border-slate-800 text-center">
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                         {m.brand}
                       </span>
                     </td>
@@ -462,15 +464,15 @@ export const PricingView: React.FC<PricingViewProps> = ({
                     </td>
 
                     {/* Start Date (Clean text without calendar icon) */}
-                    <td className="py-3.5 px-4 border-r border-slate-200 dark:border-slate-800 text-center font-mono text-slate-700 dark:text-slate-300 font-semibold">
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px]">
+                    <td className="py-3.5 px-4 border-r border-slate-200 dark:border-slate-800 text-center font-mono text-slate-700 dark:text-slate-300 font-semibold whitespace-nowrap">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] whitespace-nowrap">
                         {startDate}
                       </span>
                     </td>
 
                     {/* End Date (Clean text without calendar icon) */}
-                    <td className="py-3.5 px-4 border-r border-slate-200 dark:border-slate-800 text-center font-mono text-slate-700 dark:text-slate-300 font-semibold">
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px]">
+                    <td className="py-3.5 px-4 border-r border-slate-200 dark:border-slate-800 text-center font-mono text-slate-700 dark:text-slate-300 font-semibold whitespace-nowrap">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] whitespace-nowrap">
                         {endDate}
                       </span>
                     </td>
@@ -483,32 +485,30 @@ export const PricingView: React.FC<PricingViewProps> = ({
                       </span>
                     </td>
 
-                    {/* Action Buttons */}
+                    {/* Action Button (Single with Options) */}
                     <td className="py-3.5 px-4 text-center">
-                      <div className="flex items-center justify-center gap-1.5">
-                        {/* View Price Trend Button */}
-                        <button
-                          type="button"
-                          onClick={() => setSelectedTrendModel(m)}
-                          title={isSw ? 'Mwenendo wa Bei' : 'Price Trend'}
-                          className="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold text-xs flex items-center justify-center gap-1 transition-all cursor-pointer shadow-2xs"
-                        >
-                          <span className="material-symbols-outlined text-[16px] text-emerald-600 dark:text-emerald-400">trending_up</span>
-                          <span>{isSw ? 'Mwenendo' : 'Trend'}</span>
-                        </button>
-
-                        {/* Edit Price Button */}
-                        {isOwner && (
-                          <button
-                            type="button"
-                            onClick={() => handleOpenEdit(m)}
-                            title={isSw ? 'Badili Bei' : 'Edit Price'}
-                            className="px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/80 text-[#006948] dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 font-bold text-xs flex items-center justify-center gap-1 transition-all cursor-pointer shadow-2xs"
-                          >
-                            <span className="material-symbols-outlined text-[16px]">edit</span>
-                            <span>{isSw ? 'Badili Bei' : 'Edit Price'}</span>
-                          </button>
-                        )}
+                      <div className="flex items-center justify-center">
+                        <ActionMenu
+                          triggerLabel={isSw ? 'Chaguzi' : 'Actions'}
+                          triggerIcon="expand_more"
+                          align="right"
+                          items={[
+                            {
+                              label: isSw ? 'Mwenendo wa Bei' : 'Price Trend',
+                              icon: 'trending_up',
+                              onClick: () => setSelectedTrendModel(m),
+                            },
+                            ...(isOwner
+                              ? [
+                                  {
+                                    label: isSw ? 'Badili Bei' : 'Edit Price',
+                                    icon: 'edit',
+                                    onClick: () => handleOpenEdit(m),
+                                  },
+                                ]
+                              : []),
+                          ]}
+                        />
                       </div>
                     </td>
                   </tr>
@@ -535,7 +535,7 @@ export const PricingView: React.FC<PricingViewProps> = ({
                     <div>
                       <h3 className="font-bold text-sm text-slate-900 dark:text-white">{m.name}</h3>
                       <div className="flex items-center gap-1.5 mt-0.5">
-                        <span className="px-1.5 py-0.5 rounded text-[10px] font-extrabold uppercase bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                           {m.brand}
                         </span>
                         <span className="text-[10px] text-slate-500 dark:text-slate-400">
@@ -571,29 +571,30 @@ export const PricingView: React.FC<PricingViewProps> = ({
                   </div>
                 </div>
 
-                {/* Mobile Action Buttons */}
-                <div className="grid grid-cols-2 gap-2 pt-1">
-                  {/* View Trend */}
-                  <button
-                    type="button"
-                    onClick={() => setSelectedTrendModel(m)}
-                    className="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <span className="material-symbols-outlined text-[16px] text-emerald-600 dark:text-emerald-400">trending_up</span>
-                    <span>{isSw ? 'Mwenendo' : 'Price Trend'}</span>
-                  </button>
-
-                  {/* Edit Price */}
-                  {isOwner && (
-                    <button
-                      type="button"
-                      onClick={() => handleOpenEdit(m)}
-                      className="py-2.5 px-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 text-[#006948] dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
-                    >
-                      <span className="material-symbols-outlined text-[16px]">edit</span>
-                      <span>{isSw ? 'Badili Bei' : 'Edit Price'}</span>
-                    </button>
-                  )}
+                {/* Mobile Action Button (Single with Options) */}
+                <div className="pt-1">
+                  <ActionMenu
+                    className="w-full"
+                    triggerLabel={isSw ? 'Chaguzi za Bei' : 'Price Actions'}
+                    triggerIcon="expand_more"
+                    align="right"
+                    items={[
+                      {
+                        label: isSw ? 'Mwenendo wa Bei' : 'Price Trend',
+                        icon: 'trending_up',
+                        onClick: () => setSelectedTrendModel(m),
+                      },
+                      ...(isOwner
+                        ? [
+                            {
+                              label: isSw ? 'Badili Bei' : 'Edit Price',
+                              icon: 'edit',
+                              onClick: () => handleOpenEdit(m),
+                            },
+                          ]
+                        : []),
+                    ]}
+                  />
                 </div>
               </div>
             );
@@ -606,7 +607,7 @@ export const PricingView: React.FC<PricingViewProps> = ({
       {/* ========================================================================= */}
       {selectedTrendModel && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-sm animate-in fade-in duration-200 overflow-y-auto">
-          <div className="bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden my-auto animate-in zoom-in-95">
+          <div className="bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-4xl shadow-2xl overflow-hidden my-auto animate-in zoom-in-95">
             
             {/* Modal Header */}
             <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/75 dark:bg-slate-900/50">
@@ -619,7 +620,7 @@ export const PricingView: React.FC<PricingViewProps> = ({
                     <h3 className="text-base font-bold text-slate-900 dark:text-white">
                       {isSw ? 'Mwenendo wa Bei ya Kiwanda' : 'Factory Price Trend & History'}
                     </h3>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-semibold uppercase bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
                       {selectedTrendModel.brand}
                     </span>
                   </div>
@@ -639,7 +640,7 @@ export const PricingView: React.FC<PricingViewProps> = ({
             </div>
 
             {/* Modal Content */}
-            <div className="p-4 sm:p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+            <div className="p-4 sm:p-6 space-y-5 max-h-[85vh] overflow-y-auto">
               
               {/* KPI Summary Cards */}
               {(() => {
@@ -652,7 +653,7 @@ export const PricingView: React.FC<PricingViewProps> = ({
                 return (
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
                     {/* Current Cost */}
-                    <div className="p-3 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+                    <div className="p-3.5 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
                       <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider block">
                         {isSw ? 'Bei ya Kiwanda (Active Price)' : 'Active Factory Price'}
                       </span>
@@ -665,7 +666,7 @@ export const PricingView: React.FC<PricingViewProps> = ({
                     </div>
 
                     {/* Overall Trend Variance */}
-                    <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                    <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
                       <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
                         {isSw ? 'Mabadiliko ya Jumla' : 'Overall Price Growth'}
                       </span>
@@ -680,7 +681,7 @@ export const PricingView: React.FC<PricingViewProps> = ({
                     </div>
 
                     {/* History Count */}
-                    <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 col-span-2 sm:col-span-1">
+                    <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 col-span-2 sm:col-span-1">
                       <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
                         {isSw ? 'Vipindi vya Bei' : 'Price Periods Recorded'}
                       </span>
@@ -704,11 +705,11 @@ export const PricingView: React.FC<PricingViewProps> = ({
                 const range = maxPrice - minPrice || 1;
 
                 const n = history.length;
-                const chartW = 540;
-                const chartH = 150;
-                const padX = 55;
-                const padTop = 32;
-                const padBottom = 26;
+                const chartW = 760;
+                const chartH = 180;
+                const padX = 65;
+                const padTop = 36;
+                const padBottom = 28;
                 const usableW = chartW - padX * 2;
                 const usableH = chartH - padTop - padBottom;
                 const baseY = chartH - padBottom;
@@ -740,20 +741,20 @@ export const PricingView: React.FC<PricingViewProps> = ({
                   : `${linePathD} L ${points[points.length - 1].x} ${baseY} L ${points[0].x} ${baseY} Z`;
 
                 return (
-                  <div className="p-4 sm:p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3 shadow-lg shadow-black/40 text-white relative overflow-hidden">
+                  <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 shadow-xs text-slate-900 dark:text-white relative overflow-hidden">
                     {/* Header */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
                       <div className="flex items-center gap-2">
-                        <div className="w-6 h-6 rounded-md bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+                        <div className="w-6 h-6 rounded-md bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
                           <span className="material-symbols-outlined text-[16px]">trending_up</span>
                         </div>
-                        <h4 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+                        <h4 className="text-xs font-bold text-slate-800 dark:text-white uppercase tracking-wider font-mono">
                           {isSw ? 'Mwenendo wa Bei (Market Price Trendline)' : 'Market Price Trendline Over Time'}
                         </h4>
                       </div>
-                      <div className="flex items-center gap-2 text-[10px] text-slate-400 font-mono">
-                        <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-bold border border-emerald-500/30">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <div className="flex items-center gap-2 text-[10px] text-slate-500 dark:text-slate-400 font-mono">
+                        <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400 font-bold border border-emerald-200 dark:border-emerald-500/30">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                           <span>{isSw ? 'Mwelekeo Chanya' : 'Live Trend'}</span>
                         </span>
                         <span>{history[0]?.startDate} — {history[history.length - 1]?.endDate}</span>
@@ -764,14 +765,14 @@ export const PricingView: React.FC<PricingViewProps> = ({
                     <div className="w-full overflow-hidden select-none">
                       <svg 
                         viewBox={`0 0 ${chartW} ${chartH}`} 
-                        className="w-full h-36 sm:h-44 overflow-visible"
+                        className="w-full h-44 sm:h-56 overflow-visible"
                         preserveAspectRatio="none"
                       >
                         <defs>
                           {/* Gradient for area under the market line */}
                           <linearGradient id="marketAreaGradient" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#10b981" stopOpacity="0.45" />
-                            <stop offset="50%" stopColor="#10b981" stopOpacity="0.15" />
+                            <stop offset="0%" stopColor="#10b981" stopOpacity="0.22" />
+                            <stop offset="70%" stopColor="#10b981" stopOpacity="0.04" />
                             <stop offset="100%" stopColor="#10b981" stopOpacity="0.0" />
                           </linearGradient>
 
@@ -779,19 +780,19 @@ export const PricingView: React.FC<PricingViewProps> = ({
                           <linearGradient id="marketLineStroke" x1="0" y1="0" x2="1" y2="0">
                             <stop offset="0%" stopColor="#059669" />
                             <stop offset="50%" stopColor="#10b981" />
-                            <stop offset="100%" stopColor="#34d399" />
+                            <stop offset="100%" stopColor="#006948" />
                           </linearGradient>
 
                           {/* Drop shadow for line */}
                           <filter id="lineGlow" x="-20%" y="-20%" width="140%" height="140%">
-                            <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#10b981" floodOpacity="0.35" />
+                            <feDropShadow dx="0" dy="2" stdDeviation="2.5" floodColor="#006948" floodOpacity="0.18" />
                           </filter>
                         </defs>
 
                         {/* Background Grid Lines */}
-                        <line x1="20" y1={padTop} x2={chartW - 20} y2={padTop} stroke="#334155" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                        <line x1="20" y1={padTop + usableH * 0.5} x2={chartW - 20} y2={padTop + usableH * 0.5} stroke="#334155" strokeWidth="1" strokeDasharray="3 3" opacity="0.25" />
-                        <line x1="20" y1={baseY} x2={chartW - 20} y2={baseY} stroke="#334155" strokeWidth="1" opacity="0.4" />
+                        <line x1="20" y1={padTop} x2={chartW - 20} y2={padTop} stroke="#e2e8f0" strokeWidth="1" strokeDasharray="3 3" />
+                        <line x1="20" y1={padTop + usableH * 0.5} x2={chartW - 20} y2={padTop + usableH * 0.5} stroke="#e2e8f0" strokeWidth="1" strokeDasharray="3 3" />
+                        <line x1="20" y1={baseY} x2={chartW - 20} y2={baseY} stroke="#e2e8f0" strokeWidth="1" />
 
                         {/* Area Shading */}
                         {areaPathD && (
@@ -821,20 +822,20 @@ export const PricingView: React.FC<PricingViewProps> = ({
                               stroke="#10b981" 
                               strokeWidth="1" 
                               strokeDasharray="2 3" 
-                              opacity={p.isLatest ? "0.6" : "0.25"} 
+                              opacity={p.isLatest ? "0.6" : "0.35"} 
                             />
 
                             {/* Node Point */}
                             {p.isLatest ? (
                               <g>
-                                <circle cx={p.x} cy={p.y} r="11" fill="#10b981" fillOpacity="0.2" className="animate-ping" />
-                                <circle cx={p.x} cy={p.y} r="7" fill="#10b981" />
+                                <circle cx={p.x} cy={p.y} r="11" fill="#10b981" fillOpacity="0.25" className="animate-ping" />
+                                <circle cx={p.x} cy={p.y} r="7" fill="#006948" />
                                 <circle cx={p.x} cy={p.y} r="3" fill="#ffffff" />
                               </g>
                             ) : (
                               <g>
-                                <circle cx={p.x} cy={p.y} r="6" fill="#0E131F" stroke="#10b981" strokeWidth="2.5" />
-                                <circle cx={p.x} cy={p.y} r="2.5" fill="#10b981" />
+                                <circle cx={p.x} cy={p.y} r="6" fill="#ffffff" stroke="#006948" strokeWidth="2.5" />
+                                <circle cx={p.x} cy={p.y} r="2.5" fill="#006948" />
                               </g>
                             )}
 
@@ -849,7 +850,7 @@ export const PricingView: React.FC<PricingViewProps> = ({
                                     height="22" 
                                     rx="6" 
                                     fill="#006948" 
-                                    stroke="#34d399" 
+                                    stroke="#004d34" 
                                     strokeWidth="1" 
                                   />
                                   <text 
@@ -873,8 +874,8 @@ export const PricingView: React.FC<PricingViewProps> = ({
                                     width="76" 
                                     height="18" 
                                     rx="5" 
-                                    fill="#1e293b" 
-                                    stroke="#334155" 
+                                    fill="#f8fafc" 
+                                    stroke="#cbd5e1" 
                                     strokeWidth="1" 
                                   />
                                   <text 
@@ -882,9 +883,9 @@ export const PricingView: React.FC<PricingViewProps> = ({
                                     y="1" 
                                     textAnchor="middle" 
                                     dominantBaseline="middle" 
-                                    fill="#94a3b8" 
+                                    fill="#334155" 
                                     fontSize="9" 
-                                    fontWeight="600" 
+                                    fontWeight="700" 
                                     fontFamily="ui-monospace, monospace"
                                   >
                                     TZS {(p.entry.buyingPrice / 1000000).toFixed(2)}M
@@ -898,14 +899,14 @@ export const PricingView: React.FC<PricingViewProps> = ({
                     </div>
 
                     {/* Bottom Date Markers */}
-                    <div className="flex items-center justify-between px-6 pt-1 text-[11px] font-mono text-slate-400">
+                    <div className="flex items-center justify-between px-6 pt-1 text-[11px] font-mono text-slate-500">
                       {points.map((p, idx) => (
                         <div key={idx} className="flex flex-col items-center">
-                          <span className={`font-semibold ${p.isLatest ? 'text-emerald-400 font-bold' : 'text-slate-400'}`}>
+                          <span className={`font-semibold ${p.isLatest ? 'text-[#006948] font-bold' : 'text-slate-500'}`}>
                             {p.entry.startDate.substring(0, 7)}
                           </span>
                           {p.isLatest && (
-                            <span className="text-[9px] uppercase tracking-wider font-extrabold text-emerald-400 bg-emerald-500/15 px-1.5 py-0.2 rounded mt-0.5">
+                            <span className="text-[9px] uppercase tracking-wider font-semibold text-[#006948] bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 rounded mt-0.5">
                               {isSw ? 'Hali ya Sasa' : 'Active'}
                             </span>
                           )}
@@ -1029,7 +1030,7 @@ export const PricingView: React.FC<PricingViewProps> = ({
       {/* ========================================================================= */}
       {editingModel && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-md shadow-2xl overflow-hidden animate-in zoom-in-95">
+          <div className="bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-xl shadow-2xl overflow-hidden animate-in zoom-in-95">
             
             {/* Modal Header */}
             <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-900/50">

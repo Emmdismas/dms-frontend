@@ -671,11 +671,6 @@ export const SalesView: React.FC<SalesViewProps> = ({
             ? 'Rekodi zote za miamala, risiti na faida ya kila chombo'
             : 'Transaction ledger, digital receipts, and unit profitability'
         }
-        badge={{
-          text: `${filteredSales.length} ${language === 'sw' ? 'Miamala' : 'Transactions'}`,
-          variant: 'emerald',
-          pulse: true,
-        }}
         actions={
           currentUser?.role !== 'dealer' && currentUser?.role !== 'owner' ? (
             <button
@@ -776,36 +771,34 @@ export const SalesView: React.FC<SalesViewProps> = ({
           </div>
         </div>
 
-        {/* Card 4: Total Gross Profit & Margin % (High-Contrast Executive Hero Card) */}
-        <div className="relative overflow-hidden bg-gradient-to-br from-[#003d29] via-[#005a3e] to-[#007a54] text-white rounded-2xl p-4 border border-emerald-500/40 shadow-md shadow-emerald-950/20 hover:shadow-lg hover:shadow-emerald-950/30 hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
-          <div className="absolute -right-6 -bottom-6 w-24 h-24 bg-emerald-400/15 rounded-full blur-xl pointer-events-none" />
-          <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-2xl pointer-events-none" />
-
-          <div className="relative z-10">
+        {/* Card 4: Total Gross Profit & Margin % */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-600 opacity-80" />
+          <div>
             <div className="flex items-center justify-between gap-1 mb-2">
-              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-emerald-100/90 truncate">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
                 {language === 'sw' ? 'Faida Halisi ya Mauzo' : 'Realized Gross Profit'}
               </span>
-              <div className="w-8 h-8 rounded-xl bg-white/15 text-emerald-200 flex items-center justify-center border border-white/20 shrink-0 shadow-2xs">
+              <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-200/60 dark:border-emerald-800/50 shrink-0">
                 <span className="material-symbols-outlined text-[18px]">trending_up</span>
               </div>
             </div>
             <div className="flex items-baseline gap-1.5 flex-wrap">
-              <span className="text-xl sm:text-2xl font-extrabold text-white font-mono drop-shadow-xs truncate">
+              <span className="text-xl sm:text-2xl font-extrabold text-[#006948] dark:text-emerald-400 font-mono truncate">
                 +TZS {(totalRealizedProfit / 1000000).toFixed(2)}M
               </span>
-              <span className="text-xs font-bold text-emerald-200 font-mono">
+              <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 font-mono">
                 (+{overallMarginPercent}%)
               </span>
             </div>
           </div>
 
-          <div className="relative z-10 mt-3 pt-2.5 border-t border-emerald-400/25 flex items-center justify-between text-[11px] text-emerald-100/80">
-            <span className="truncate font-medium">
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+            <span className="truncate">
               {language === 'sw' ? 'Faida kwa kila chombo' : 'Gross profit per unit'}
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-emerald-400/20 text-white border border-emerald-300/40 font-bold text-[10px] flex items-center gap-0.5 shrink-0 shadow-xs">
-              <span className="material-symbols-outlined text-[11px]">trending_up</span>+{overallMarginPercent}% Margin
+            <span className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-900 font-bold text-[10px] flex items-center gap-0.5 shrink-0">
+              <span className="material-symbols-outlined text-[11px]">trending_up</span>+{overallMarginPercent}%
             </span>
           </div>
         </div>

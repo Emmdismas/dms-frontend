@@ -38,9 +38,8 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
         const q = searchQuery.toLowerCase().trim();
         const matchName = c.name.toLowerCase().includes(q);
         const matchPhone = c.phone.includes(q);
-        const matchNida = c.nidaNumber.includes(q);
         const matchLoc = c.location.toLowerCase().includes(q);
-        return matchName || matchPhone || matchNida || matchLoc;
+        return matchName || matchPhone || matchLoc;
       }
       return true;
     });
@@ -83,15 +82,6 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
         >
           {c.phone}
         </a>
-      ),
-    },
-    {
-      header: language === 'sw' ? 'Nambari ya NIDA' : 'NIDA No',
-      accessor: 'nidaNumber',
-      cell: (c) => (
-        <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
-          {c.nidaNumber}
-        </span>
       ),
     },
     {
@@ -166,12 +156,10 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
         title={t.customersTitle}
         subtitle={
           language === 'sw'
-            ? 'Daftari la wateja wote, vitambulisho vya NIDA, na historia ya manunuzi ya vyombo'
-            : 'Customer registry, NIDA identification, contact records, and fleet purchase history'
+            ? 'Daftari la wateja wote na historia ya manunuzi ya vyombo'
+            : 'Customer registry, contact records, and fleet purchase history'
         }
         icon="contacts"
-        badgeText={`${customers.length} ${language === 'sw' ? 'Wateja' : 'Customers'}`}
-        badgeVariant="success"
         actions={
           <button
             type="button"
@@ -186,64 +174,104 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
 
       {/* 2. Responsive KPI Cards (Strict Rule 10: 2 cards per row on mobile) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
-        <div className="bg-white dark:bg-slate-900 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 truncate">
-              {language === 'sw' ? 'Wateja Waliosajiliwa' : 'Registered Customers'}
-            </span>
-            <span className="material-symbols-outlined text-slate-400 text-base">groups</span>
+        {/* Card 1: Registered Customers */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-slate-500 to-slate-700 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {language === 'sw' ? 'Wateja Waliosajiliwa' : 'Registered Customers'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center border border-slate-200 dark:border-slate-700 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">groups</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-sans">
+                {customers.length}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{language === 'sw' ? 'wateja' : 'clients'}</span>
+            </div>
           </div>
-          <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white font-sans block">
-            {customers.length}
-          </span>
-          <span className="text-[10px] sm:text-[11px] text-slate-400 mt-0.5 block truncate">
-            {language === 'sw' ? 'wateja kwenye kanzidata' : 'total in database'}
-          </span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+            <span className="truncate">{language === 'sw' ? 'Kwenye mfumo' : 'In registry'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-bold text-[10px] border border-slate-200 dark:border-slate-700">CRM</span>
+          </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 truncate">
-              {language === 'sw' ? 'Vyombo Vilivyonunuliwa' : 'Units Purchased'}
-            </span>
-            <span className="material-symbols-outlined text-emerald-500 text-base">two_wheeler</span>
+        {/* Card 2: Units Purchased */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {language === 'sw' ? 'Vyombo Vilivyonunuliwa' : 'Units Purchased'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-200/60 dark:border-emerald-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">two_wheeler</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 font-sans">
+                {totalUnitsBought}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{t.units}</span>
+            </div>
           </div>
-          <span className="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400 font-sans block">
-            {totalUnitsBought}
-          </span>
-          <span className="text-[10px] sm:text-[11px] text-emerald-500 mt-0.5 block truncate">
-            {t.units} {language === 'sw' ? 'zimeuzwa kwa wateja' : 'delivered'}
-          </span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-emerald-600 dark:text-emerald-400">
+            <span className="truncate">{language === 'sw' ? 'Zimekabidhiwa' : 'Delivered'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] border border-emerald-200/50 dark:border-emerald-900">100%</span>
+          </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 truncate">
-              {language === 'sw' ? 'Wateja Waliochujwa' : 'Filtered Customers'}
-            </span>
-            <span className="material-symbols-outlined text-blue-500 text-base">filter_alt</span>
+        {/* Card 3: Filtered Customers */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {language === 'sw' ? 'Wateja Waliochujwa' : 'Filtered Customers'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-200/60 dark:border-blue-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">filter_alt</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400 font-sans">
+                {activeBranchCustomers}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{language === 'sw' ? 'wateja' : 'in view'}</span>
+            </div>
           </div>
-          <span className="text-xl sm:text-2xl font-black text-blue-600 dark:text-blue-400 font-sans block">
-            {activeBranchCustomers}
-          </span>
-          <span className="text-[10px] sm:text-[11px] text-blue-400 mt-0.5 block truncate">
-            {language === 'sw' ? 'katika mtazamo huu' : 'in current view'}
-          </span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-blue-500 dark:text-blue-400">
+            <span className="truncate">{language === 'sw' ? 'Mtazamo wa sasa' : 'Current scope'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 font-bold text-[10px] border border-blue-200/50 dark:border-blue-900">FILTER</span>
+          </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 truncate">
-              {language === 'sw' ? 'Wastani kwa Mteja' : 'Avg per Customer'}
-            </span>
-            <span className="material-symbols-outlined text-purple-500 text-base">pie_chart</span>
+        {/* Card 4: Avg per Customer */}
+        <div className="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-indigo-600 opacity-80" />
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {language === 'sw' ? 'Wastani kwa Mteja' : 'Avg per Customer'}
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center border border-purple-200/60 dark:border-purple-800/50 shrink-0 group-hover:scale-105 transition-transform">
+                <span className="material-symbols-outlined text-[18px]">pie_chart</span>
+              </div>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-extrabold text-purple-600 dark:text-purple-400 font-sans">
+                {customers.length > 0 ? (totalUnitsBought / customers.length).toFixed(1) : 0}
+              </span>
+              <span className="text-xs font-semibold text-slate-400">{t.units}</span>
+            </div>
           </div>
-          <span className="text-xl sm:text-2xl font-black text-purple-600 dark:text-purple-400 font-sans block">
-            {customers.length > 0 ? (totalUnitsBought / customers.length).toFixed(1) : 0}
-          </span>
-          <span className="text-[10px] sm:text-[11px] text-purple-400 mt-0.5 block truncate">
-            {t.units} / {language === 'sw' ? 'mteja' : 'customer'}
-          </span>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-purple-500 dark:text-purple-400">
+            <span className="truncate">{language === 'sw' ? 'Vyombo kwa kila mteja' : 'Units per client'}</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 font-bold text-[10px] border border-purple-200/50 dark:border-purple-900">RATIO</span>
+          </div>
         </div>
       </div>
 
@@ -256,8 +284,8 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
         title={t.customersTitle}
         searchPlaceholder={
           language === 'sw'
-            ? 'Tafuta mteja kwa Jina, Simu, NIDA, au Eneo...'
-            : 'Search customer by Name, Phone, NIDA, or Location...'
+            ? 'Tafuta mteja kwa Jina, Simu, au Eneo...'
+            : 'Search customer by Name, Phone, or Location...'
         }
         filterComponent={customerFilters}
         onResetFilters={handleResetFilters}

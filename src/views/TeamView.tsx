@@ -3,6 +3,7 @@ import { TeamMember, Branch, AuthUser } from '../types';
 import { Language, translations } from '../i18n/translations';
 import { AddTeamMemberModal } from '../components/modals/AddTeamMemberModal';
 import { Pagination } from '../components/Pagination';
+import { PageHeaderBanner } from '../components/common';
 
 import { CreateTeamMemberInput } from '../services/authService';
 
@@ -145,54 +146,46 @@ export const TeamView: React.FC<TeamViewProps> = ({
 
   return (
     <div className="w-full px-4 sm:px-6 py-4 space-y-5 animate-in fade-in duration-200">
-      {/* 1. EXECUTIVE TEAM HEADER BANNER */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
-        <div className="flex items-start sm:items-center gap-3.5">
-          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-[#006948] via-[#005a3e] to-[#00422c] text-white flex items-center justify-center shadow-md shadow-emerald-950/20 ring-4 ring-emerald-500/10 shrink-0">
-            <span className="material-symbols-outlined text-[24px]">badge</span>
+      {/* 1. Page Header Banner */}
+      <PageHeaderBanner
+        icon="badge"
+        title={language === 'sw' ? 'Wafanyakazi & Wasimamizi wa Matawi' : 'Internal Staff & Team Members'}
+        subtitle={
+          language === 'sw'
+            ? 'Usimamizi wa wafanyakazi wote, majukumu ya kiutendaji, na mgao wa matawi ya biashara'
+            : 'Internal staff directory, operational roles, branch manager assignments, and system access'
+        }
+        theme="dealer"
+        meta={
+          <div className="flex items-center gap-2 flex-wrap text-xs pt-1">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/20 text-emerald-100 font-normal text-[11px] sm:text-xs border border-white/15 backdrop-blur-xs">
+              <span className="material-symbols-outlined text-[14px] text-emerald-200">storefront</span>
+              <span>
+                {language === 'sw' ? `${branches.length} Matawi ya Biashara` : `${branches.length} Dealership Branches`}
+              </span>
+            </span>
+
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/20 text-emerald-100 font-normal text-[11px] sm:text-xs border border-white/15 backdrop-blur-xs">
+              <span className="material-symbols-outlined text-[14px] text-emerald-300">verified_user</span>
+              <span>
+                {language === 'sw' ? 'Matawi & Mauzo' : 'Branch Staff & Roles'}
+              </span>
+            </span>
           </div>
-
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white font-sans">
-                {language === 'sw' ? 'Wafanyakazi & Wasimamizi wa Matawi' : 'Internal Staff & Team Members'}
-              </h2>
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-[#006948] dark:text-emerald-400 border border-emerald-200/70 dark:border-emerald-800/60">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                {filteredMembers.length} {language === 'sw' ? 'Wafanyakazi' : 'Staff Members'}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2 flex-wrap text-xs">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium text-[11px] sm:text-xs border border-slate-200/70 dark:border-slate-700/60">
-                <span className="material-symbols-outlined text-[14px] text-slate-400">storefront</span>
-                <span>
-                  {language === 'sw' ? `${branches.length} Matawi ya Biashara` : `${branches.length} Dealership Branches`}
-                </span>
-              </span>
-
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-[#006948] dark:text-emerald-300 font-bold text-[11px] sm:text-xs border border-emerald-200/70 dark:border-emerald-800/60 shadow-2xs">
-                <span className="material-symbols-outlined text-[14px] text-emerald-600 dark:text-emerald-400">verified_user</span>
-                <span>
-                  {language === 'sw' ? 'Matawi & Mauzo' : 'Branch Staff & Roles'}
-                </span>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Action Button: Register new team member */}
-        {isOwner && (
-          <button
-            type="button"
-            onClick={() => setIsAddModalOpen(true)}
-            className="min-h-[44px] px-5 py-2.5 bg-gradient-to-r from-[#006948] via-[#007a54] to-[#00855d] hover:from-[#005a3e] hover:to-[#00704e] text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/30 hover:shadow-emerald-950/40 hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer ring-1 ring-white/20 whitespace-nowrap shrink-0"
-          >
-            <span className="material-symbols-outlined text-[18px]">person_add</span>
-            <span>{language === 'sw' ? 'Sajili Mfanyakazi' : 'Add Team Member'}</span>
-          </button>
-        )}
-      </div>
+        }
+        actions={
+          isOwner ? (
+            <button
+              type="button"
+              onClick={() => setIsAddModalOpen(true)}
+              className="min-h-[42px] px-5 py-2.5 bg-white hover:bg-emerald-50 active:scale-95 text-[#006948] rounded-xl font-semibold text-xs flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <span className="material-symbols-outlined text-[18px]">person_add</span>
+              <span>{language === 'sw' ? 'Sajili Mfanyakazi' : 'Add Team Member'}</span>
+            </button>
+          ) : undefined
+        }
+      />
 
       {/* 2. SEARCH & COLLAPSIBLE FILTERS BAR */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl p-3 sm:p-4 border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
@@ -265,7 +258,7 @@ export const TeamView: React.FC<TeamViewProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {/* Branch Filter */}
               <div>
-                <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-1">
+                <label className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-1">
                   {language === 'sw' ? 'Chuja kwa Tawi:' : 'Filter by Branch:'}
                 </label>
                 <select
@@ -274,7 +267,7 @@ export const TeamView: React.FC<TeamViewProps> = ({
                     setSelectedBranch(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-medium outline-none focus:border-[#006948]"
+                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-medium outline-none focus:border-[#006948] cursor-pointer"
                 >
                   <option value="ALL">{language === 'sw' ? 'Matawi Yote' : 'All Branches'}</option>
                   {branches.map((b) => (
@@ -287,7 +280,7 @@ export const TeamView: React.FC<TeamViewProps> = ({
 
               {/* Role Filter */}
               <div>
-                <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-1">
+                <label className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-1">
                   {language === 'sw' ? 'Chuja kwa Cheo/Jukumu:' : 'Filter by Role:'}
                 </label>
                 <select
@@ -296,7 +289,7 @@ export const TeamView: React.FC<TeamViewProps> = ({
                     setSelectedRole(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-medium outline-none focus:border-[#006948]"
+                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-medium outline-none focus:border-[#006948] cursor-pointer"
                 >
                   <option value="ALL">{language === 'sw' ? 'Nafasi Zote' : 'All Roles'}</option>
                   <option value="Manager">{language === 'sw' ? 'Wasimamizi wa Matawi' : 'Branch Managers'}</option>
@@ -308,7 +301,7 @@ export const TeamView: React.FC<TeamViewProps> = ({
 
               {/* Status Filter */}
               <div>
-                <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-1">
+                <label className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-1">
                   {language === 'sw' ? 'Chuja kwa Hali:' : 'Filter by Status:'}
                 </label>
                 <select
@@ -317,7 +310,7 @@ export const TeamView: React.FC<TeamViewProps> = ({
                     setSelectedStatus(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-medium outline-none focus:border-[#006948]"
+                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-medium outline-none focus:border-[#006948] cursor-pointer"
                 >
                   <option value="ALL">{language === 'sw' ? 'Hali Zote' : 'All Status'}</option>
                   <option value="Active">{language === 'sw' ? 'Hai (Active)' : 'Active'}</option>
@@ -355,7 +348,7 @@ export const TeamView: React.FC<TeamViewProps> = ({
             {/* Desktop Table View (>= 768px) with sticky header */}
             <div className="hidden md:block overflow-x-auto enterprise-scrollbar w-full max-h-[520px]">
               <table className="w-full text-left text-xs border-collapse min-w-[1100px]">
-                <thead className="sticky top-0 z-10 font-bold text-xs border-b-2 border-[#004d34] bg-[#006948] text-white">
+                <thead className="sticky top-0 z-10 font-semibold text-xs border-b-2 border-[#004d34] bg-[#006948] text-white">
                   <tr className="whitespace-nowrap">
                     <th className="py-3.5 px-3 border-r border-white/15 w-12 text-center">#</th>
                     <th className="py-3.5 px-4 border-r border-white/15">{language === 'sw' ? 'Jina la Mfanyakazi' : 'Staff Name'}</th>
@@ -383,13 +376,13 @@ export const TeamView: React.FC<TeamViewProps> = ({
                         } hover:bg-emerald-50/40 dark:hover:bg-slate-800/60`}
                       >
                         {/* 1. SN */}
-                        <td className="py-3 px-3 border-r border-slate-100 dark:border-slate-800 text-center font-mono font-bold text-slate-400">
+                        <td className="py-3 px-3 border-r border-slate-100 dark:border-slate-800 text-center font-mono font-semibold text-slate-400">
                           {rowNumber}
                         </td>
 
                         {/* 2. Staff Member Name */}
                         <td className="py-3 px-4 border-r border-slate-100 dark:border-slate-800 whitespace-nowrap">
-                          <span className="font-bold text-slate-900 dark:text-white block text-xs sm:text-sm">
+                          <span className="font-semibold text-slate-900 dark:text-white block text-xs sm:text-sm">
                             {member.name}
                           </span>
                         </td>
@@ -410,7 +403,7 @@ export const TeamView: React.FC<TeamViewProps> = ({
 
                         {/* 4. Role / Designation Badge */}
                         <td className="py-3 px-4 border-r border-slate-100 dark:border-slate-800 whitespace-nowrap">
-                          <span className={`inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md ${roleBadgeClass}`}>
+                          <span className={`inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-md ${roleBadgeClass}`}>
                             {displayRole}
                           </span>
                         </td>
@@ -435,7 +428,7 @@ export const TeamView: React.FC<TeamViewProps> = ({
                         {/* 7. MTD Sales */}
                         <td className="py-3 px-4 border-r border-slate-100 dark:border-slate-800 text-center whitespace-nowrap">
                           {member.mtdSalesCount !== undefined ? (
-                            <span className="px-2.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 font-mono font-bold text-xs border border-blue-200/50 dark:border-blue-900">
+                            <span className="px-2.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 font-mono font-semibold text-xs border border-blue-200/50 dark:border-blue-900">
                               {member.mtdSalesCount} {t.units}
                             </span>
                           ) : (
@@ -446,7 +439,7 @@ export const TeamView: React.FC<TeamViewProps> = ({
                         {/* 8. Status */}
                         <td className="py-3 px-4 border-r border-slate-100 dark:border-slate-800 text-center whitespace-nowrap">
                           <span
-                            className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                            className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
                               isActive
                                 ? 'bg-emerald-50 dark:bg-emerald-950/60 text-[#006948] dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800'
                                 : 'bg-slate-100 dark:bg-slate-800 text-slate-500 border border-slate-200 dark:border-slate-700'
@@ -497,7 +490,7 @@ export const TeamView: React.FC<TeamViewProps> = ({
                   <div key={member.id} className="p-3.5 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#006948] to-[#004d34] text-white flex items-center justify-center font-bold text-xs shrink-0">
+                        <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#006948] to-[#004d34] text-white flex items-center justify-center font-semibold text-xs shrink-0">
                           {member.avatarUrl ? (
                             <img src={member.avatarUrl} alt={member.name} className="w-full h-full object-cover rounded-xl" />
                           ) : (
@@ -505,7 +498,7 @@ export const TeamView: React.FC<TeamViewProps> = ({
                           )}
                         </div>
                         <div className="min-w-0">
-                          <span className="font-bold text-xs text-slate-900 dark:text-white block truncate">
+                          <span className="font-semibold text-xs text-slate-900 dark:text-white block truncate">
                             {member.name}
                           </span>
                           <span className="text-[10px] text-slate-400 font-mono">
@@ -515,7 +508,7 @@ export const TeamView: React.FC<TeamViewProps> = ({
                       </div>
 
                       <span
-                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold shrink-0 ${
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-semibold shrink-0 ${
                           isActive
                             ? 'bg-emerald-50 dark:bg-emerald-950/60 text-[#006948] dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800'
                             : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
@@ -527,13 +520,13 @@ export const TeamView: React.FC<TeamViewProps> = ({
                     </div>
 
                     <div className="flex items-center justify-between gap-2 pt-1">
-                      <span className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md ${roleBadgeClass}`}>
+                      <span className={`inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-md ${roleBadgeClass}`}>
                         <span className="material-symbols-outlined text-[13px]">{roleIcon}</span>
                         <span>{displayRole}</span>
                       </span>
 
                       {member.mtdSalesCount !== undefined && (
-                        <span className="text-[10px] font-mono font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 px-2 py-0.5 rounded border border-blue-200/40">
+                        <span className="text-[10px] font-mono font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 px-2 py-0.5 rounded border border-blue-200/40">
                           {member.mtdSalesCount} {t.units}
                         </span>
                       )}

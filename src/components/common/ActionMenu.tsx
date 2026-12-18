@@ -26,6 +26,7 @@ export const ActionMenu: React.FC<ActionMenuProps> = ({
   className = '',
 }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [openUpwards, setOpenUpwards] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -42,20 +43,31 @@ export const ActionMenu: React.FC<ActionMenuProps> = ({
     };
   }, [isOpen]);
 
+  const handleToggle = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!isOpen && containerRef.current) {
+      const rect = containerRef.current.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - rect.bottom;
+      setOpenUpwards(spaceBelow < 180);
+    }
+    setIsOpen(!isOpen);
+  };
+
+  const isFullWidth = className.includes('w-full');
+
   return (
     <div className={`relative inline-block text-left ${className}`} ref={containerRef}>
       <button
         type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          setIsOpen(!isOpen);
-        }}
-        className={`h-7 px-2 rounded-lg border text-[11px] font-semibold inline-flex items-center justify-center gap-1 transition-all cursor-pointer select-none ${
+        onClick={handleToggle}
+        className={`h-7.5 px-2.5 rounded-lg border text-xs font-semibold inline-flex items-center ${
+          isFullWidth ? 'w-full justify-between' : 'justify-center'
+        } gap-1.5 transition-all cursor-pointer select-none ${
           isOpen
             ? 'bg-[#006948] text-white border-[#006948] shadow-xs'
             : 'bg-white hover:bg-slate-50 dark:bg-slate-800/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 shadow-2xs'
         }`}
-        title="Chaguzi za Ziada (Actions)"
+        title={triggerLabel || 'Chaguzi za Ziada (Actions)'}
       >
         {triggerLabel && <span>{triggerLabel}</span>}
         <span className="material-symbols-outlined text-[16px]">
@@ -67,7 +79,9 @@ export const ActionMenu: React.FC<ActionMenuProps> = ({
         <div
           className={`absolute ${
             align === 'right' ? 'right-0' : 'left-0'
-          } mt-1 w-44 rounded-xl border bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-800 shadow-xl p-1 z-50 animate-in fade-in zoom-in-95 duration-100 divide-y divide-slate-100 dark:divide-slate-800`}
+          } ${
+            openUpwards ? 'bottom-full mb-1.5' : 'top-full mt-1.5'
+          } w-48 rounded-xl border bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-800 shadow-xl p-1 z-50 animate-in fade-in zoom-in-95 duration-100 divide-y divide-slate-100 dark:divide-slate-800`}
         >
           <div className="py-0.5">
             {items.map((item, idx) => {
@@ -89,20 +103,20 @@ export const ActionMenu: React.FC<ActionMenuProps> = ({
                     setIsOpen(false);
                     item.onClick();
                   }}
-                  className={`w-full px-2.5 py-1.5 rounded-lg text-[11px] font-semibold flex items-center gap-2 transition-colors cursor-pointer text-left ${
+                  className={`w-full px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer text-left ${
                     item.disabled
                       ? 'opacity-40 cursor-not-allowed'
                       : item.danger
                       ? 'text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40'
-                      : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[#006948] dark:hover:text-emerald-400'
+                      : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 hover:text-[#006948] dark:hover:text-emerald-300'
                   }`}
                 >
                   {item.icon && (
                     <span
-                      className={`material-symbols-outlined text-[16px] shrink-0 ${
+                      className={`material-symbols-outlined text-[17px] shrink-0 ${
                         item.danger
                           ? 'text-rose-500'
-                          : 'text-slate-400 dark:text-slate-500 group-hover:text-[#006948]'
+                          : 'text-emerald-600 dark:text-emerald-400'
                       }`}
                     >
                       {item.icon}
